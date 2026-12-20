@@ -1,4 +1,596 @@
-<!DOCTYPE html>
+<!DOCTYPE html><!DOCTYPE html>
+
+<html dir="rtl" lang="fa"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>داشبورد مدیریتی آموزش محصول</title>
+<style>
+:root{--bg:#f7f8ff;--card:#ffffff;--ink:#123B86;--muted:#7182a8;--line:#e5e9f8;--navy:#123B86;--teal:#65A9F5;--blue:#65A9F5;--green:#65A9F5;--amber:#9B8BE8;--red:#EEA0D5;--pink:#EEA0D5;--lavender:#9B8BE8;--sky:#C8E4FB;--shadow:0 8px 28px rgba(55,79,151,.07)}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 8% 0%,rgba(238,160,213,.22),transparent 34%),radial-gradient(ellipse at 100% 18%,rgba(200,228,251,.55),transparent 38%),linear-gradient(145deg,#fff 0%,#f8f7ff 58%,#f2f8ff 100%);color:var(--ink);font-family:Tahoma,"Segoe UI",sans-serif;line-height:1.7}.wrap{max-width:1500px;margin:auto;padding:24px}.hero{background:linear-gradient(112deg,rgba(238,160,213,.30) 0%,rgba(255,255,255,.96) 42%,rgba(200,228,251,.78) 100%);color:#123b86;border-radius:22px;padding:26px 30px;display:flex;justify-content:space-between;gap:20px;align-items:center;box-shadow:var(--shadow)}h1{font-size:25px;margin:0 0 4px}.hero p{margin:0;color:#7182a8;font-size:13px}.tag{border:1px solid #dfe6fa;background:#ffffffb8;border-radius:12px;padding:10px 14px;font-size:12px;white-space:nowrap}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.btn{border:1px solid var(--line);background:white;color:var(--ink);border-radius:11px;padding:10px 15px;font:inherit;font-size:13px;cursor:pointer}.btn.primary{background:#65A9F5;color:white;border-color:#65A9F5}.btn:hover{filter:brightness(.97)}.upload{display:none}.resourcegrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}.resourcecard{background:#fff;border:1px solid var(--line);border-radius:17px;padding:18px 20px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:9px}.resourcehead{display:flex;align-items:center;gap:12px}.resourceicon{width:44px;height:44px;border-radius:13px;background:#eaf3ff;color:#397dcc;display:grid;place-items:center;font-size:22px;flex-shrink:0}.resourceicon.blue{background:#f9eafa;color:#ad70bd}.resourcecard h2{font-size:15px;margin:0}.resourcecard p{font-size:12px;color:var(--muted);margin:0}.resourceactions{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}.resourceurl{font-size:11px;color:var(--muted);overflow-wrap:anywhere}.btn.green{background:#65a9f5;color:white;border-color:#65a9f5}.btn.blue{background:#9b8be8;color:white;border-color:#9b8be8}.note{background:#fff5fc;border:1px solid #f3d9ed;color:#805b91;padding:11px 14px;border-radius:12px;font-size:12px;margin-bottom:18px}.filters{display:grid;grid-template-columns:repeat(6,minmax(130px,1fr));gap:12px;margin:16px 0}.field{background:white;border:1px solid var(--line);padding:10px 12px;border-radius:12px}.field label{display:block;color:var(--muted);font-size:11px;margin-bottom:4px}.field select,.field input{width:100%;border:0;background:transparent;outline:none;font:inherit;font-size:13px;color:var(--ink)}.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:13px;margin:14px 0 18px}.kpi,.panel{background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}.kpi{padding:17px 18px;position:relative;overflow:hidden}.kpi:before{content:"";position:absolute;right:0;top:0;bottom:0;width:4px;background:var(--accent,var(--blue))}.kpi .label{font-size:12px;color:var(--muted)}.kpi .value{font-size:29px;font-weight:700;line-height:1.6;letter-spacing:-.5px}.kpi .sub{font-size:11px;color:var(--muted)}.grid2{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;margin-bottom:16px}.panel{padding:18px 20px;min-width:0}.panel h2{font-size:15px;margin:0 0 3px}.desc{font-size:11px;color:var(--muted);margin-bottom:16px}.bars{display:flex;flex-direction:column;gap:12px}.barrow{display:grid;grid-template-columns:minmax(105px,150px) minmax(80px,1fr) 42px 48px;gap:9px;align-items:center;font-size:12px}.bar-label{overflow-wrap:anywhere}.bar-count{font-size:10px;color:var(--muted);white-space:nowrap;text-align:left}.track{height:11px;background:#edf2ff;border-radius:99px;overflow:hidden}.fill{height:100%;border-radius:99px;background:var(--blue)}.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin-top:12px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-left:5px}.statuslist{display:grid;gap:15px}.statushead{display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px}.stack{height:13px;background:#f2f0fc;border-radius:99px;overflow:hidden;display:flex}.seg{height:100%}.insights{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.insight{padding:12px;background:#f8f8ff;border-radius:12px;border:1px solid var(--line)}.insight .t{font-size:11px;color:var(--muted)}.insight .v{font-size:15px;font-weight:bold;margin-top:3px}.tablehead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.tablewrap{overflow:auto;max-height:490px;border:1px solid var(--line);border-radius:12px}table{border-collapse:collapse;width:100%;font-size:12px;white-space:nowrap}th{position:sticky;top:0;background:#f1f3fc;color:#52658d;font-weight:600;z-index:1}td,th{padding:10px 12px;border-bottom:1px solid var(--line);text-align:right}tbody tr:hover{background:#f6f7ff}.pill{display:inline-block;border-radius:99px;padding:2px 9px;font-size:10px;font-weight:bold}.pass{color:#126a42;background:#e4f6eb}.retrain{color:#925b09;background:#fff1d6}.fail{color:#a52638;background:#ffe7ea}.neutral{color:#58647a;background:#f2f0fc}.small{font-size:11px;color:var(--muted)}.empty{text-align:center;padding:25px;color:var(--muted)}.chartsvg{width:100%;height:220px;display:block}.hidden{display:none!important}
+.donut-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}.donut-panel{background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:17px;padding:18px 20px;box-shadow:var(--shadow);min-width:0}.donut-panel h2{font-size:15px;margin:0 0 3px}.donut-layout{display:grid;grid-template-columns:minmax(170px,220px) 1fr;align-items:center;gap:12px}.donut-svg{width:100%;max-width:220px;height:auto;display:block;margin:auto}.donut-slice{cursor:pointer;transition:opacity .15s}.donut-slice:hover{opacity:.78;stroke-width:36}.donut-legend{display:grid;gap:8px}.donut-legend button{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid var(--line);border-radius:10px;background:#fff;padding:8px 10px;font:inherit;font-size:11px;text-align:right;cursor:pointer;color:var(--ink)}.donut-legend button:hover{background:#f7f5ff}.legend-label{display:flex;align-items:center;gap:7px}.legend-swatch{width:9px;height:9px;border-radius:50%;flex:0 0 9px}.donut-legend strong{white-space:nowrap}
+.retraining-legend{display:grid;gap:10px}
+.retraining-legend button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 10px;align-items:center;padding:10px 12px}
+.retraining-legend .legend-label{font-size:12px;font-weight:600}
+.retraining-legend .retraining-metric{font-size:19px;font-weight:800;line-height:1.2;color:var(--ink);direction:ltr}
+.retraining-legend .retraining-count{grid-column:1/-1;font-size:10px;color:var(--muted)}
+.retraining-legend .retraining-track{grid-column:1/-1;height:7px;background:#edf2ff;border-radius:99px;overflow:hidden}
+.retraining-legend .retraining-fill{height:100%;border-radius:99px;display:block}
+.retraining-legend .retraining-percent{font-size:10px;color:var(--muted);font-weight:600}
+@media(max-width:620px){.retraining-legend button{padding:9px}.retraining-legend .retraining-metric{font-size:17px}}.drill-panel{margin:0 0 16px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}.drill-panel[hidden]{display:none}.drill-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}.drill-head h2{font-size:14px;margin:0}.drill-table{max-height:320px;overflow:auto;border:1px solid var(--line);border-radius:10px}.drill-table table{min-width:720px}@media(max-width:850px){.donut-grid{grid-template-columns:1fr}.donut-layout{grid-template-columns:minmax(150px,200px) 1fr}}@media(max-width:620px){.donut-layout{grid-template-columns:1fr}.donut-svg{max-width:190px}}@media(max-width:1050px){.kpis{grid-template-columns:repeat(3,1fr)}.grid2{grid-template-columns:1fr}.filters{grid-template-columns:repeat(2,1fr)}}@media(max-width:620px){.resourcegrid{grid-template-columns:1fr}.wrap{padding:12px}.hero{padding:20px;display:block}.tag{display:inline-block;margin-top:12px}.kpis{grid-template-columns:repeat(2,1fr)}.kpi .value{font-size:23px}.filters{grid-template-columns:1fr 1fr}.insights{grid-template-columns:1fr}.barrow{grid-template-columns:minmax(76px,105px) minmax(55px,1fr) 35px 42px;gap:6px}.bar-count{font-size:9px}}
+
+.manager-nav{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 16px}.manager-nav a{display:inline-flex;align-items:center;padding:9px 13px;border:1px solid var(--line,#dbe2ea);border-radius:10px;color:var(--ink,#1f2937);text-decoration:none;background:var(--card,#fff);font-size:13px}.manager-nav a:hover{border-color:var(--accent,#65A9F5)}
+\n
+/* نوار ابزار مدیریتی بالای داشبورد از نمای کاربر پنهان شده است */
+.toolbar{display:none !important;}
+
+/* --- تکمیل طراحی مدیریتی پانبرس --- */
+:root{
+  --brand-blue:#65A9F5;
+  --brand-lavender:#9B8BE8;
+  --brand-pink:#EEA0D5;
+  --brand-navy:#123B86;
+}
+.wrap{max-width:1540px;padding:26px clamp(14px,2.2vw,32px) 40px}
+.hero{
+  position:relative;isolation:isolate;overflow:hidden;
+  min-height:118px;padding:25px 30px;
+  border:1px solid rgba(190,205,244,.7);
+  box-shadow:0 12px 34px rgba(50,82,160,.09)
+}
+.hero:before,.hero:after{
+  content:"";position:absolute;z-index:-1;pointer-events:none;border-radius:50%;
+  filter:blur(1px)
+}
+.hero:before{width:360px;height:220px;left:-90px;top:-125px;background:radial-gradient(ellipse,rgba(238,160,213,.32),transparent 70%)}
+.hero:after{width:420px;height:240px;right:-130px;bottom:-165px;background:radial-gradient(ellipse,rgba(101,169,245,.28),transparent 70%)}
+h1{font-size:clamp(21px,2vw,27px);font-weight:800;letter-spacing:-.35px}
+.hero p{font-size:13px;line-height:1.9}
+.tag{border-color:#dce5fb;background:rgba(255,255,255,.82);color:#34558e;font-weight:600}
+.manager-nav{padding:2px 0 5px}
+.manager-nav a{border-radius:999px;padding:8px 14px;font-weight:600;background:rgba(255,255,255,.88);transition:all .18s ease}
+.manager-nav a:hover{background:#edf4ff;transform:translateY(-1px)}
+.resourcecard,.kpi,.panel,.donut-panel,.drill-panel{
+  border-color:#e4eafb;box-shadow:0 7px 24px rgba(47,75,145,.055)
+}
+.resourcecard{transition:transform .18s ease,box-shadow .18s ease}
+.resourcecard:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(47,75,145,.09)}
+.resourcecard h2,.panel h2,.donut-panel h2{color:var(--brand-navy);font-weight:800}
+.resourceicon{background:linear-gradient(145deg,#eaf4ff,#f4edff)}
+.resourceicon.blue{background:linear-gradient(145deg,#f7eaff,#fff1f8)}
+.filters{grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin:18px 0}
+.field{
+  min-width:0;padding:11px 13px;border-radius:13px;
+  background:rgba(255,255,255,.94);transition:border-color .16s ease,box-shadow .16s ease
+}
+.field:focus-within{border-color:#9bbff5;box-shadow:0 0 0 3px rgba(101,169,245,.13)}
+.field label{font-weight:600;color:#7182a8}
+.field select,.field input{min-height:25px}
+.kpis{gap:12px;margin:15px 0 20px}
+.kpi{padding:16px 18px 15px;transition:transform .16s ease,box-shadow .16s ease}
+.kpi:hover{transform:translateY(-2px);box-shadow:0 12px 25px rgba(47,75,145,.09)}
+.kpi:before{width:5px;border-radius:0 5px 5px 0}
+.kpi .label{font-weight:600}
+.kpi .value{font-size:clamp(25px,2.2vw,32px);color:var(--brand-navy);font-variant-numeric:tabular-nums}
+.kpi .sub{line-height:1.8}
+.donut-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:18px 0}
+.donut-panel{padding:20px 21px}
+.donut-panel h2,.panel h2{font-size:15px;line-height:1.8}
+.desc{line-height:1.85}
+.donut-layout{grid-template-columns:minmax(160px,220px) minmax(0,1fr);gap:16px}
+.donut-svg{max-width:230px}
+.donut-legend button{border-color:#e8ecf8;transition:background .16s ease,border-color .16s ease,transform .16s ease}
+.donut-legend button:hover{background:#f5f7ff;border-color:#cbd9f6;transform:translateY(-1px)}
+.retraining-legend .retraining-metric{font-variant-numeric:tabular-nums}
+.grid2{gap:16px;margin:18px 0}
+.panel{padding:20px 21px}
+.insight{background:linear-gradient(145deg,#fbfcff,#f6f4ff);border-color:#e8eafb}
+.insight .v{color:var(--brand-navy)}
+.track{background:#edf2ff}
+.stack{background:#f0effb}
+.tablewrap{border-color:#e4eafb}
+table{line-height:1.8}
+th{background:#f1f5ff;color:#34558e;font-weight:700}
+tbody tr:nth-child(even){background:rgba(246,248,255,.55)}
+tbody tr:hover{background:#eef5ff}
+td,th{padding:11px 13px}
+.btn{font-weight:600;transition:transform .15s ease,box-shadow .15s ease,background .15s ease}
+.btn:hover{filter:none;background:#f4f7ff;box-shadow:0 3px 10px rgba(47,75,145,.08)}
+.btn.primary,.btn.green,.btn.blue{color:#fff}
+.btn.primary:hover,.btn.green:hover,.btn.blue:hover{filter:brightness(.97);transform:translateY(-1px)}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{
+  outline:3px solid rgba(101,169,245,.45);outline-offset:2px
+}
+.pill{font-size:10px;letter-spacing:0}
+@media(max-width:1050px){
+  .filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .donut-grid{grid-template-columns:1fr}
+}
+@media(max-width:620px){
+  .wrap{padding:12px 10px 26px}
+  .hero{min-height:0;padding:18px;border-radius:17px}
+  .filters{grid-template-columns:1fr 1fr;gap:8px}
+  .field{padding:9px 10px}
+  .donut-panel,.panel{padding:15px}
+  .donut-layout{grid-template-columns:1fr}
+  .donut-legend{width:100%}
+  .kpis{gap:8px}
+  .kpi{padding:12px}
+  .kpi .value{font-size:22px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
+
+
+/* === Panberiz visual identity: CSS-only refresh; dashboard structure and logic unchanged === */
+:root{
+  --bg:#FBFAFE;
+  --card:#FFFFFF;
+  --ink:#18365F;
+  --muted:#7182A8;
+  --line:#E8EAF6;
+  --navy:#123B86;
+  --teal:#5C91D8;
+  --blue:#65A9F5;
+  --green:#16865C;
+  --amber:#B9812D;
+  --red:#C84D64;
+  --pink:#EEA0D5;
+  --lavender:#9B8BE8;
+  --sky:#C8E4FB;
+  --shadow:0 8px 26px rgba(42,64,130,.065);
+  --brand-blue:#65A9F5;
+  --brand-lavender:#9B8BE8;
+  --brand-pink:#EEA0D5;
+  --brand-navy:#123B86;
+}
+body{
+  background:
+    radial-gradient(ellipse at 4% 0%,rgba(238,160,213,.16),transparent 31%),
+    radial-gradient(ellipse at 100% 14%,rgba(200,228,251,.36),transparent 34%),
+    linear-gradient(145deg,#FFFFFF 0%,#FBFAFE 54%,#F4F8FE 100%);
+  color:var(--ink);
+}
+.hero{
+  background:
+    radial-gradient(ellipse at 0% 0%,rgba(238,160,213,.23),transparent 42%),
+    radial-gradient(ellipse at 100% 100%,rgba(200,228,251,.48),transparent 43%),
+    linear-gradient(112deg,#FCEFFA 0%,#FFFFFF 48%,#F0F7FE 100%);
+  border-color:#E8DFF4;
+  box-shadow:0 10px 30px rgba(57,75,143,.075);
+}
+.hero h1,.hero h1 a{color:var(--brand-navy)}
+.hero p{color:#687DA7}
+.tag{
+  border-color:#E4E6F5;
+  background:rgba(255,255,255,.86);
+  color:#34558E;
+}
+.resourcecard,.kpi,.panel,.donut-panel,.drill-panel{
+  background:rgba(255,255,255,.97);
+  border-color:#E7E8F4;
+  box-shadow:var(--shadow);
+}
+.resourceicon{
+  background:linear-gradient(145deg,#EAF4FF,#F2EDFF);
+  color:#4C8DD4;
+}
+.resourceicon.blue{
+  background:linear-gradient(145deg,#F8EAF5,#F0ECFF);
+  color:#8D75D5;
+}
+.btn{
+  border-color:#E3E7F3;
+  color:#244879;
+  background:#FFFFFF;
+}
+.btn.primary,.btn.green{
+  background:#65A9F5;
+  border-color:#65A9F5;
+  color:#FFFFFF;
+}
+.btn.blue{
+  background:#9B8BE8;
+  border-color:#9B8BE8;
+  color:#FFFFFF;
+}
+.btn.primary:hover,.btn.green:hover{
+  background:#559BEA;
+  border-color:#559BEA;
+}
+.btn.blue:hover{
+  background:#8978DA;
+  border-color:#8978DA;
+}
+.note{
+  background:#FFF6FC;
+  border-color:#F1D8EB;
+  color:#805B91;
+}
+.field{
+  border-color:#E7E8F4;
+  background:rgba(255,255,255,.96);
+}
+.field:focus-within{
+  border-color:#9BBFF5;
+  box-shadow:0 0 0 3px rgba(101,169,245,.13);
+}
+.field label{color:#7182A8}
+.kpi .value,.insight .v{color:#123B86}
+.kpi:before{background:var(--accent,var(--brand-blue))}
+.panel h2,.donut-panel h2,.resourcecard h2,.drill-head h2{color:#123B86}
+.insight{
+  background:linear-gradient(145deg,#FFFFFF 0%,#F8F6FE 100%);
+  border-color:#E8E6F4;
+}
+.track{background:#EEF3FC}
+.stack{background:#F0EDFA}
+.tablewrap,.drill-table{border-color:#E5E7F2}
+th{
+  background:#F0F5FD;
+  color:#34558E;
+}
+tbody tr:nth-child(even){background:rgba(247,247,253,.66)}
+tbody tr:hover{background:#EDF5FE}
+.pill.pass{color:#126A42;background:#E5F5EC}
+.pill.retrain{color:#8B5B12;background:#FFF3DB}
+.pill.fail{color:#A52638;background:#FCE9ED}
+.pill.neutral{color:#58647A;background:#F1EFFA}
+.manager-nav a{
+  border-color:#E4E7F3;
+  color:#34558E;
+  background:rgba(255,255,255,.9);
+}
+.manager-nav a:hover{background:#F0F5FD;border-color:#C9D9F5}
+.donut-legend button{
+  border-color:#E7E8F4;
+  background:#FFFFFF;
+}
+.donut-legend button:hover{background:#F7F5FD;border-color:#D9D2F1}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{
+  outline:3px solid rgba(101,169,245,.42);
+  outline-offset:2px;
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{transition:none!important;animation:none!important}
+}
+
+
+:root{
+  --ink:#173653;--muted:#4e6280;--line:#dce6f5;--brand-navy:#12335a;
+  --brand-blue:#285ca5;--brand-lavender:#285ca5;--blue:#285ca5;
+  --pass:#27845B;--retrain:#D69A35;--fail:#B94A58;
+  --shadow:0 2px 7px rgba(20,36,66,.06);
+}
+body{background:radial-gradient(ellipse at top left,#F7E7E9,transparent 34rem),radial-gradient(ellipse at top right,#dcecff,transparent 38rem),#f8faff;color:var(--ink)}
+.hero{
+  border:0;border-radius:14px;padding:20px 25px;color:#12335a;
+  background:linear-gradient(113deg,#f8d4ea 0%,#eee4fb 28%,#fff 54%,#d9eeff 100%);
+}
+.hero h1{color:#12335a}
+.hero p{color:#4e6280}
+.hero .tag{background:#ffffffa8;color:#23486e;border:1px solid #c7d9ef}
+.resourcegrid{gap:12px}
+.resourcecard,.kpi,.panel,.donut-panel,.drill-panel{
+  background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)
+}
+.resourcecard{padding:13px 16px}
+.resourceicon,.resourceicon.blue{background:#e1efff;color:#285ca5}
+.resourceicon.blue{background:#f5e6fa;color:#67478c}
+.btn.green,.btn.blue,.btn.primary{background:#3F83B7;border-color:#285ca5;color:#fff}
+.filters{
+  grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;
+  padding:11px;background:#fff;border:1px solid var(--line);border-radius:12px;
+}
+.filters .field{padding:3px 0;background:transparent;border:0;box-shadow:none}
+.filters .field select{
+  padding:7px;border:1px solid #bfc9dd;border-radius:7px;background:#fff;color:var(--ink)
+}
+.filters #brandFilter{background:#3F83B7;color:white;border-color:#285ca5}
+.filters #brandFilter option{background:white;color:var(--ink)}
+.kpi{padding:12px 15px;text-align:center}
+.kpi .value{color:#12335a}
+.kpi .label{color:var(--ink)}
+.kpi .sub{color:var(--muted)}
+.donut-panel h2,.panel h2,.resourcecard h2{color:#12335a}
+.donut-legend button{background:#f6f8fc;border-color:var(--line)}
+.tablewrap th,.drill-table th{background:#e7f1fc;color:#173653}
+.tablewrap tbody tr:nth-child(even){background:#f7f9fc}
+.tablewrap tbody tr:hover{background:#f3ebfb}
+.pill.pass{color:#1F6848;background:#E5F3EC}
+.pill.retrain{color:#875B16;background:#F9EED8}
+.pill.fail{color:#963B49;background:#F7E7E9}
+@media(max-width:1050px){.filters{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){
+  .filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero{padding:16px}.hero .tag{white-space:normal}
+}
+</style><style>
+/* Vatan Zarrin management presentation — corporate palette
+   Status colors: jade = pass, amber = retraining, muted burgundy = fail. */
+:root{--status-pass:#27845B;--status-retrain:#D69A35;--status-fail:#B94A58;}
+:root{--bg:#f3f6f9;--card:#fff;--ink:#193650;--muted:#687b8c;--line:#dce4eb;--brand-navy:#124175;--brand-blue:#124175;--shadow:0 4px 18px rgba(18,65,117,.045)}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{background:#f3f6f9;color:var(--ink)}
+.wrap{max-width:1500px;padding:28px 32px 48px}
+.hero{background:#124175;color:white;border:0;border-radius:18px;padding:24px 28px;box-shadow:0 8px 30px #12417520;min-height:132px;gap:24px}
+.hero:before,.hero:after{display:none}
+.hero h1{color:white;font-size:25px;letter-spacing:0}
+.hero p{color:#d4e1ed;margin-top:7px}
+.brand-heading{display:flex;align-items:center;gap:20px}
+.brand-logo{width:94px;height:94px;object-fit:contain;background:#fff;border-radius:12px;padding:5px;flex-shrink:0}
+.brand-eyebrow{display:block;color:#c5d6e8;font-size:11px;margin-bottom:4px}
+.hero .tag{color:#e5eef6;background:#ffffff0d;border:1px solid #ffffff30;font-weight:400;white-space:normal;max-width:260px}
+.manager-nav{margin:16px 0 22px;padding:8px;background:white;border:1px solid var(--line);border-radius:12px;gap:5px}
+.manager-nav a{border:0;border-radius:8px;color:#496076;background:transparent;padding:9px 17px}
+.manager-nav a:first-child{background:#eaf0f6;color:#124175}
+.manager-nav a:hover{background:#eaf0f6;transform:none}
+.vz-section{display:flex;align-items:center;gap:12px;margin:30px 0 12px;scroll-margin-top:24px}
+.vz-section .section-index{display:grid;place-items:center;width:30px;height:30px;background:#e2eaf2;color:#124175;border-radius:8px;font-size:12px;font-weight:700}
+.vz-section h2{font-size:17px;color:#124175;margin:0}
+.vz-section p{font-size:11px;color:var(--muted);margin:0 12px 0 0}
+.filters{background:#eaf0f5;padding:14px;border:1px solid #d9e3ec;border-radius:14px;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 16px}
+.field{border:1px solid #d5dfe9;background:#fff;border-radius:9px;padding:9px 13px;box-shadow:none}
+.field label{color:#587087;font-size:11px}
+.field select,.field input{color:#193650;font-weight:600;width:100%;font-size:12px}
+.kpis{gap:12px;margin:16px 0 20px}
+.kpi{border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:16px 18px}
+.kpi .value{color:#124175;font-size:30px}
+.kpi:hover,.resourcecard:hover{transform:none;box-shadow:var(--shadow)}
+.panel,.donut-panel,.drill-panel,.resourcecard{border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow);background:white}
+.panel,.donut-panel{padding:22px}
+.panel h2,.donut-panel h2,.resourcecard h2{color:#124175;font-size:15px}
+.desc{color:#748494;font-size:11px;line-height:1.9;margin-top:4px}
+.donut-grid,.grid2{gap:16px;margin:16px 0}
+.insight{background:#f5f8fb;border-color:#e0e7ee;border-radius:10px}
+.insight .v{color:#124175}
+.tablewrap{border:1px solid #dce4eb;border-radius:10px}
+th{background:#eaf0f6;color:#124175;border-bottom:2px solid #cedbe7;font-size:11px;white-space:nowrap}
+td{font-size:12px;border-color:#edf1f5}
+tbody tr:nth-child(even){background:#f8fafc}tbody tr:hover{background:#edf3f8}
+.resourcegrid{margin-top:14px}.resourcecard{padding:20px}.resourceicon,.resourceicon.blue{background:#eaf0f6;color:#124175}
+.btn{border-radius:8px;border-color:#d5dfe9;color:#124175;background:#fff}
+.btn.primary,.btn.blue,.btn.green{background:#124175;border-color:#124175;color:#fff}
+.btn:hover{background:#edf3f8;box-shadow:none}
+.btn.primary:hover,.btn.blue:hover,.btn.green:hover{background:#0d335d;transform:none}
+.resourceurl{direction:ltr;text-align:right;color:#7a8998}
+@media(min-width:1051px){.kpis{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:1050px){.wrap{padding:20px}.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{align-items:flex-start}.brand-logo{width:76px;height:76px}.hero .tag{max-width:190px}}
+@media(max-width:620px){.wrap{padding:12px}.hero{padding:18px}.brand-heading{gap:12px}.brand-logo{width:65px;height:65px}.hero h1{font-size:19px}.hero .tag{max-width:none;margin-top:16px}.vz-section{flex-wrap:wrap;margin-top:24px}.vz-section p{flex-basis:100%;margin-right:42px}.filters{padding:10px;gap:8px}.manager-nav a{font-size:11px;padding:8px 10px}.panel,.donut-panel{padding:16px}.kpi .value{font-size:24px}}
+@media print{body{background:white}.manager-nav{display:none}.wrap{max-width:none;padding:0}.hero{print-color-adjust:exact}.panel,.donut-panel,.kpi{break-inside:avoid}}
+[hidden]{display:none!important}
+
+
+
+body,button,input,select,textarea,svg text{font-family:Tahoma,"Segoe UI",sans-serif!important}
+.manager-guide{margin:22px 0;padding:24px;background:#fff;border:1px solid #d8e2eb;border-radius:16px;color:#203b52;line-height:1.9;scroll-margin-top:18px}
+.manager-guide h2{margin:0;color:#124175;font-size:18px}.manager-guide .guide-intro{margin:4px 0 16px;color:#65798c;font-size:12px}
+.guide-status-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.guide-status{padding:15px 17px;border:1px solid #dce5ed;border-top:4px solid var(--guide-color);border-radius:10px;background:#f8fafc}
+.guide-status h3{margin:0 0 3px;font-size:14px;color:#124175}.guide-score{display:block;font-size:14px;font-weight:700;color:#203b52;margin-bottom:5px}.guide-status p{margin:0;font-size:12px}
+.guide-rule{margin:14px 0!important;padding:12px 16px;background:#edf3f8;border-right:3px solid #124175;border-radius:7px;font-size:12px}
+.guide-details{border-top:1px solid #dce5ed;padding:11px 0 0;margin-top:10px}.guide-details summary{cursor:pointer;font-size:13px;font-weight:700;color:#124175;padding:5px 0}.guide-details summary:focus-visible{outline:2px solid #3f83b7;outline-offset:4px;border-radius:4px}.guide-details[open] summary{margin-bottom:12px}
+.guide-final-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.guide-final-grid article{padding:12px;background:#f7f9fb;border:1px solid #e1e7ed;border-radius:8px}.guide-final-grid h3{font-size:13px;margin:0 0 5px;color:#124175}.guide-final-grid p{font-size:12px;margin:0}
+.guide-metrics{margin:0;display:grid;grid-template-columns:minmax(150px,1fr) 3fr;font-size:12px;gap:0 16px}.guide-metrics dt,.guide-metrics dd{padding:10px 0;margin:0;border-bottom:1px solid #e7edf2}.guide-metrics dt{font-weight:700;color:#124175}.guide-method{font-size:12px;margin:12px 0 0;line-height:2}.guide-method li{margin-bottom:6px;padding-right:2px}
+@media(max-width:760px){.manager-guide{padding:17px}.guide-status-grid,.guide-final-grid{grid-template-columns:1fr}.guide-metrics{grid-template-columns:1fr}.guide-metrics dt{padding-bottom:0;border-bottom:0}.guide-metrics dd{padding-top:2px}.guide-status{padding:12px 14px}}
+
+
+.manager-guide{background:#f3f7fb;border:2px solid #124175;border-right:7px solid #124175;box-shadow:0 5px 18px rgba(18,65,117,.08);color:#203b52}
+.manager-guide h2{font-size:22px;font-weight:800;margin-bottom:8px}.manager-guide .guide-intro{font-size:14px;font-weight:700;color:#254761;line-height:2}
+.guide-status{background:#fff;border-color:#c7d5e2}.guide-status h3{font-size:16px;font-weight:800}.guide-score{font-size:16px;font-weight:800}.guide-status p{font-size:13px;line-height:2;font-weight:500;color:#29465e}
+.guide-rule{background:#e0ebf5;font-size:14px!important;font-weight:700;line-height:2.1;border-right-width:5px;padding:16px!important;color:#123c68}
+.guide-details{border-top-color:#bccddd}.guide-details summary{font-size:15px;font-weight:800;padding:10px 0}.guide-final-grid article{background:#fff;border-color:#c9d6e3}.guide-final-grid h3{font-size:14px;font-weight:800}.guide-final-grid p,.guide-metrics,.guide-method{font-size:13px;line-height:2}.guide-metrics dt{font-weight:800}
+.filter-tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:10px 0 16px}.filter-tools .btn:disabled{opacity:.45;cursor:default}
+.connection-status{font-weight:700;font-size:12px;padding:6px 10px;border-radius:20px;background:#e7eef5;color:#124175}.connection-status[data-state="success"]{background:#dce8f3;color:#124175}.connection-status[data-state="error"]{background:#fff2db;color:#755112}.connection-status[data-state="loading"]{background:#e7eef5;color:#45637c}.sync-time{font-size:12px;color:#3c5368;font-weight:700}.toolbar #loadMsg{flex-basis:100%;font-size:12px;color:#52697c}
+@media(max-width:760px){.manager-guide h2{font-size:20px}.manager-guide .guide-intro,.guide-rule{font-size:13px!important}.guide-status-grid{gap:10px}}
+
+.dashboard-purpose{margin:22px 0 16px;padding:22px 26px;background:#eaf1f8;border:1px solid #c4d3e2;border-right:6px solid #124175;border-radius:14px;color:#203b52;line-height:2.1}.dashboard-purpose h2{margin:0 0 10px;color:#124175;font-size:20px;font-weight:800}.dashboard-purpose p{margin:0;font-size:14px;font-weight:500}.dashboard-purpose strong{font-weight:700;color:#124175}@media(max-width:760px){.dashboard-purpose{padding:17px}.dashboard-purpose h2{font-size:18px}.dashboard-purpose p{font-size:13px}}
+</style></head><body><div class="wrap">
+<header class="hero"><div class="brand-heading"><img class="brand-logo" alt="وطن زرین" src="data:image/png;base64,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"/><div><span class="brand-eyebrow">گروه صنعتی وطن زرین • توسعه دانش محصول</span><h1>داشبورد مدیریتی آموزش محصول</h1><p>پایش مدیریتی آموزش، تحلیل نتایج و پیگیری بازآموزی</p></div></div><div class="tag" id="sourceTag">وضعیت اطلاعات · در انتظار به‌روزرسانی</div></header>
+<div class="toolbar" style="display:flex !important;align-items:center;flex-wrap:wrap"><button class="btn green" id="sheetsRefreshBtn">به‌روزرسانی</button><button class="btn" id="exportBtn">خروجی CSV افراد</button><span id="connectionStatus" class="connection-status" role="status" aria-live="polite" data-state="loading">در حال اتصال</span><span id="lastSync" class="sync-time">آخرین به‌روزرسانی موفق: —</span><span class="small" id="loadMsg" style="align-self:center">در حال آماده‌سازی اطلاعات…</span></div>
+<nav aria-label="میانبرهای مدیریتی" class="manager-nav"><a href="#readingGuide">راهنمای داشبورد</a><a href="#overview">نمای کلی و شاخص‌ها</a><a href="#results">تحلیل نتایج</a><a href="#followup">پیگیری افراد</a><a href="#resources">آموزش و آزمون</a></nav>
+
+
+
+
+<section class="dashboard-purpose" id="dashboardPurpose" aria-labelledby="purposeTitle"><h2 id="purposeTitle">هدف داشبورد</h2><p>آموزش دوره‌ای محصول و ارزیابی دانش همکاران، بخشی از فرایند توسعه توانمندی تیم‌هاست. پس از هر دوره آموزشی، همه همکاران در آزمون محصول شرکت می‌کنند. <strong>این داشبورد با هدف پایش نتایج آزمون‌ها، شناسایی افراد نیازمند بازآموزی و آزمون مجدد، و ارزیابی پیشرفت آن‌ها</strong> طراحی شده است تا مبنایی برای تصمیم‌گیری مدیریتی و برنامه‌ریزی هدفمند آموزش فراهم کند.</p></section>
+<section class="manager-guide" id="readingGuide" aria-labelledby="guideTitle">
+<h2 id="guideTitle">راهنمای داشبورد</h2>
+<p class="guide-intro">تمام نمره‌ها از ۲۰ است. «وضعیت آزمون» کیفیت نتیجه همان نوبت را نشان می‌دهد؛ «نتیجه نهایی پیگیری» وضعیت پرونده آزمون‌های فرد را مشخص می‌کند.</p>
+<div class="guide-status-grid">
+<article class="guide-status" style="--guide-color:#124175"><h3>قبول</h3><span class="guide-score">نمره ۱۶ تا ۲۰</span><p>فرد در این نوبت آزمون به حدنصاب قبولی رسیده است. نمره دقیقاً ۱۶ نیز قبول محسوب می‌شود.</p></article>
+<article class="guide-status" style="--guide-color:#AFC2D3"><h3>نیاز به بازآموزی</h3><span class="guide-score">نمره ۱۲ تا کمتر از ۱۶</span><p>حدنصاب قبولی کسب نشده است و آموزش تکمیلی و ارزیابی مجدد نیاز است. نمره دقیقاً ۱۲ در این گروه قرار دارد.</p></article>
+<article class="guide-status" style="--guide-color:#65798C"><h3>مردود</h3><span class="guide-score">نمره کمتر از ۱۲</span><p>نمره این آزمون پایین‌تر از حد بازآموزی تعریف‌شده است و پیگیری آموزشی نیاز دارد. این عنوان به نتیجه آزمون اشاره دارد.</p></article>
+</div>
+
+<details class="guide-details"><summary>معنی چهار نتیجه نهایی پیگیری</summary>
+<div class="guide-final-grid">
+<article><h3>قبول در آزمون اول</h3><p>نمره اولین نوبت آزمون حداقل ۱۶ است؛ نتیجه آزمون‌های بعدی این عنوان را تغییر نمی‌دهد.</p></article>
+<article><h3>قبول‌شده در آزمون مجدد</h3><p>نمره آزمون اول کمتر از ۱۶ است، بیش از یک نوبت آزمون ثبت شده و نمره آخرین نوبت حداقل ۱۶ است.</p></article>
+<article><h3>در انتظار آزمون مجدد</h3><p>نمره آزمون اول کمتر از ۱۶ است و فقط یک نوبت آزمون در داده‌ها ثبت شده است؛ این عنوان به معنی انجام بازآموزی یا تعیین زمان آزمون بعدی نیست.</p></article>
+<article><h3>هنوز قبول نشده پس از آزمون مجدد</h3><p>نمره آزمون اول کمتر از ۱۶ است، بیش از یک نوبت آزمون ثبت شده و آخرین نمره هم کمتر از ۱۶ است. این گروه می‌تواند شامل آخرین نمره «نیاز به بازآموزی» یا «مردود» باشد.</p></article>
+</div>
+</details>
+<details class="guide-details"><summary>مبنای شاخص‌ها، درصدها و فیلترها</summary>
+<dl class="guide-metrics">
+<dt>افراد یکتا</dt><dd>هر ترکیب «فرد و برند» یک‌بار شمارش می‌شود. یک فرد با آزمون دو برند، دو مورد محسوب می‌شود.</dd>
+<dt>نوبت‌های آزمون</dt><dd>تعداد تمام سوابق آزمون افراد انتخاب‌شده؛ آزمون‌های تکراری هر فرد نیز در این عدد محاسبه می‌شود.</dd>
+<dt>نیازمند پیگیری پس از آزمون اول</dt><dd>تمام افرادی که در آزمون اول نمره کمتر از ۱۶ گرفته‌اند؛ شامل کسانی که بعداً قبول شده‌اند نیز می‌شود.</dd>
+<dt>هنوز نیازمند پیگیری</dt><dd>جمع «در انتظار آزمون مجدد» و «هنوز قبول نشده پس از آزمون مجدد»؛ قبول‌شدگان آزمون مجدد از این عدد خارج‌اند.</dd>
+<dt>نرخ قبولی نهایی</dt><dd>جمع قبول‌شدگان آزمون اول و آزمون مجدد، تقسیم بر افراد یکتای انتخاب‌شده، ضرب در ۱۰۰.</dd>
+<dt>میانگین نمره</dt><dd>میانگین آخرین نمره هر فرد و برند از ۲۰؛ مستقل از عنوان نتیجه نهایی پیگیری است.</dd>
+<dt>درصدهای نمودارها</dt><dd>نمودار آزمون اول بر کل افراد انتخاب‌شده تقسیم می‌شود. نمودار پیگیری بر کل قبول‌نشده‌های آزمون اول تقسیم می‌شود؛ سه بخش آن در مجموع ۱۰۰٪ است. اختلاف جزئی جمع درصدهای نمایشی ناشی از گرد کردن است.</dd>
+<dt>تغییر نسبت به قبل</dt><dd>آخرین نمره منهای نمره نوبت قبل؛ مثبت به معنی افزایش، منفی به معنی کاهش و صفر به معنی بدون تغییر است. برای آزمون اول، خط تیره نمایش داده می‌شود.</dd>
+</dl>
+<ul class="guide-method">
+<li><strong>شناسایی فرد:</strong> کد پرسنلی معتبر و برند مبناست؛ در نبود کد، نام استانداردشده و برند استفاده می‌شود. نام‌های همسان یا کدهای نادرست می‌توانند شمارش را تحت تأثیر قرار دهند.</li>
+<li><strong>اولین و آخرین آزمون:</strong> ترتیب ثبت ردیف‌ها در «بانک نتایج» ملاک است، نه مرتب‌سازی تاریخ. سوابق جدید را به انتهای بانک اضافه کنید.</li>
+<li><strong>فیلترها:</strong> محل فعالیت، واحد، سمت و نحوه برگزاری از آخرین سابقه فرد انتخاب می‌شوند؛ تمام سوابق همان افراد برای تحلیل آزمون اول و پیگیری حفظ می‌شود. درصدها متناسب با انتخاب‌ها دوباره محاسبه می‌شوند.</li>
+<li><strong>تازگی اطلاعات:</strong> با باز کردن داشبورد، اطلاعات به‌صورت خودکار دریافت می‌شود. دکمه به‌روزرسانی برای دریافت دوباره اطلاعات است. زمان آخرین به‌روزرسانی موفق به وقت تهران نمایش داده می‌شود؛ در صورت قطع ارتباط، آخرین اطلاعات ذخیره‌شده یا نسخه پشتیبان نمایش داده می‌شود.</li>
+<li><strong>حدود گزارش:</strong> قبولی مجدد به‌تنهایی اثبات‌کننده حضور در جلسه بازآموزی نیست. نبود سابقه آزمون هم برای تشخیص «آزمون‌نداده» کافی نیست و به فهرست کامل شرکت‌کنندگان نیاز دارد.</li>
+</ul>
+</details>
+</section>
+<div class="vz-section" id="overview"><span class="section-index">01</span><h2>نمای کلی آموزش محصول</h2><p>انتخاب دامنه گزارش و مرور شاخص‌های کلیدی</p></div><section class="filters" id="analyticsStart"><div class="field"><label for="brandFilter">نام برند</label><select id="brandFilter"><option value="">همه برندها</option><option value="panberes">پنبه‌ریز</option><option value="kidful">کیدفول</option><option value="other">سایر برندها</option></select></div><div class="field"><label>واحد سازمانی</label><select id="unitFilter"><option value="">همه واحدها</option><option>فروش</option><option>مارکتینگ</option><option>برندینگ</option><option>سایر واحدها</option></select></div><div class="field"><label>محل فعالیت / استان</label><select id="placeFilter"><option value="">همه محل‌ها</option></select></div><div class="field"><label>نحوه برگزاری آموزش</label><select id="trainingModeFilter"><option value="">حضوری و آنلاین</option><option value="حضوری">حضوری</option><option value="آنلاین">آنلاین</option></select></div><div class="field"><label>سمت</label><select id="roleFilter"><option value="">همه سمت‌ها</option></select></div><div class="field"><label>نتیجه نهایی پیگیری</label><select id="statusFilter"><option value="">همه نتایج</option><option>قبول در آزمون اول</option><option>قبول‌شده در آزمون مجدد</option><option>در انتظار آزمون مجدد</option><option>هنوز قبول نشده پس از آزمون مجدد</option></select></div></section>
+<div class="filter-tools"><button class="btn" id="clearFiltersBtn" type="button">پاک کردن فیلترها</button><span class="small" id="filterSummary" aria-live="polite">نمایش همه اطلاعات</span></div><section class="kpis" id="kpis"></section>
+<div class="vz-section" id="results"><span class="section-index">02</span><h2>تحلیل نتایج و اثربخشی آموزش</h2><p>از آزمون نخست تا آزمون مجدد و وضعیت نهایی</p></div><section class="donut-grid" aria-label="تحلیل وضعیت آزمون و بازآموزی">
+ <div class="donut-panel" id="firstDonut"><h2>وضعیت اولین آزمون افراد</h2><div class="desc">هر فرد و برند یک‌بار محاسبه می‌شود؛ قبول: ۱۶ و بالاتر، بازآموزی: ۱۲ تا کمتر از ۱۶، مردود: کمتر از ۱۲.</div><div class="donut-layout"><div id="firstDonutVisual"></div><div class="donut-legend" id="firstDonutLegend"></div></div></div>
+ <div class="donut-panel" id="retrainingDonut"><h2>وضعیت پیگیری پس از آزمون اول</h2><div class="desc">تفکیک افراد قبول‌نشده در آزمون اول به سه گروه مطابق اکسل: قبول در آزمون مجدد، بدون قبولی مجدد و در انتظار آزمون. <span id="retestCountNote" class="small"></span></div><div class="donut-layout"><div id="retrainingDonutVisual"></div><div class="donut-legend" id="retrainingDonutLegend"></div></div></div>
+</section>
+<section class="drill-panel" id="drilldownPanel" hidden><div class="drill-head"><h2 id="drilldownTitle">فهرست افراد</h2><button class="btn" id="closeDrilldown" type="button">بستن</button></div><div class="drill-table"><table><thead><tr><th>نام و نام خانوادگی</th><th>واحد سازمانی</th><th>محل فعالیت</th><th>نمره اولین آزمون</th><th>تاریخ بازآموزی</th><th>نمره آزمون پس از بازآموزی</th><th>وضعیت</th></tr></thead><tbody id="drilldownBody"></tbody></table></div></section>
+<section class="grid2"><div class="panel"><h2>وضعیت نهایی افراد</h2><div class="desc">مطابق ستون «نتیجه نهایی پیگیری» اکسل؛ قبولی آزمون اول حفظ می‌شود.</div><div class="statuslist" id="statusChart"></div><div class="legend"><span><i class="dot" style="background:#124175"></i>قبول اول</span><span><i class="dot" style="background:#3F83B7"></i>قبول مجدد</span><span><i class="dot" style="background:#AFC2D3"></i>منتظر آزمون</span><span><i class="dot" style="background:#65798C"></i>بدون قبولی مجدد</span></div></div><div class="panel"><h2>میانگین نمره به تفکیک محل فعالیت</h2><div class="desc">میانگین نمره از ۲۰ برای آخرین آزمون هر فرد</div><div class="bars" id="placeChart"></div></div></section>
+<section class="panel" style="margin:18px 0"><h2>نکات مدیریتی</h2><div class="desc">خلاصه خودکار برای تعیین اولویت پیگیری</div><div class="insights" id="insights"></div><p class="small" style="margin-top:12px">توجه: تحلیل‌ها بر اساس اطلاعات موجود در فایل هستند؛ افراد آموزش‌دیده‌ای که هنوز آزمون نداده‌اند فقط در صورت وجود در فهرست شرکت‌کنندگان قابل شناسایی‌اند.</p></section>
+<div class="vz-section" id="followup"><span class="section-index">03</span><h2>پیگیری افراد و سوابق</h2><p>بررسی کارنامه، قبولی مجدد و جزئیات نوبت‌های آزمون</p></div><section class="panel"><div class="tablehead"><div><h2>پیگیری افراد و سوابق آزمون</h2><div class="desc">هر ردیف یک فرد و برند است؛ نمره آخرین آزمون و نتیجه نهایی پیگیری دو شاخص مستقل‌اند. سوابق با ترتیب ثبت در بانک نتایج محاسبه می‌شوند.</div></div><span class="small" id="tableCount"></span></div><div class="tablewrap"><table><thead><tr><th>نام و نام خانوادگی</th><th>واحد سازمانی</th><th>محل فعالیت</th><th>سمت</th><th>آخرین تاریخ</th><th>آخرین نمره /۲۰</th><th>دفعات آزمون</th><th>وضعیت نهایی</th><th>تغییر نسبت به قبل</th></tr></thead><tbody id="peopleBody"></tbody></table></div></section>
+<section class="panel" id="recoveryPanel" style="margin-top:16px"><div class="tablehead"><div><h2>قبولی پس از بازآموزی / آزمون مجدد</h2><div class="desc">افرادی که در آزمون اول قبول نشده‌اند و در آخرین آزمون مجدد قبول شده‌اند؛ مطابق اکسل. حضور در جلسه بازآموزی از روی نمره قابل احراز نیست.</div></div><span class="small" id="recoveryCount"></span></div><div class="kpis" id="recoveryKpis" style="grid-template-columns:repeat(3,minmax(0,1fr));margin:0 0 14px"></div><div class="tablewrap"><table><thead><tr><th>نام و نام خانوادگی</th><th>وضعیت قبلی</th><th>نمره قبلی /۲۰</th><th>تاریخ قبولی مجدد</th><th>نمره قبولی /۲۰</th><th>تعداد آزمون‌ها</th><th>محل فعالیت</th></tr></thead><tbody id="recoveryBody"></tbody></table></div><p class="small" style="margin-top:10px">برای شناسایی قبولی مجدد، سوابق آزمون قبلی و آزمون جدید باید هر دو در فایل بارگذاری‌شده وجود داشته باشند. املای متفاوت نام‌ها ممکن است باعث شود یک فرد به‌عنوان دو نفر شناسایی شود.</p></section>
+<section class="panel" style="margin-top:16px"><div class="tablehead"><div><h2>جزئیات تمام نوبت‌های آزمون</h2><div class="desc">برای ممیزی روند نمرات و مشاهده تلاش‌های قبلی؛ با فیلترهای بالای صفحه هماهنگ است.</div></div><span class="small" id="attemptCount"></span></div><div class="tablewrap" style="max-height:330px"><table><thead><tr><th>نام</th><th>تاریخ آزمون</th><th>نمره /۲۰</th><th>وضعیت</th><th>شماره تلاش</th><th>نحوه برگزاری آزمون</th><th>محل فعالیت</th><th>سمت</th></tr></thead><tbody id="attemptBody"></tbody></table></div></section>
+<div class="vz-section" id="resources"><span class="section-index">04</span><h2>منابع آموزش و آزمون</h2><p>دسترسی مستقیم به محتوای آموزشی و آزمون محصول</p></div><section aria-label="دسترسی مدیریتی به منابع آموزش و آزمون" class="resourcegrid">
+<div class="resourcecard"><div class="resourcehead"><div class="resourceicon">✓</div><div><h2>آزمون آنلاین محصول</h2><p>ورود مستقیم به آزمون در پرس‌لاین</p></div></div><p>برای شرکت در آزمون، روی دکمه زیر کلیک کنید.</p><div class="resourceactions"><a class="btn green" href="https://survey.porsline.ir/s/ZfXw3GH3" rel="noopener noreferrer" style="text-decoration:none" target="_blank">باز کردن آزمون ↗</a><button class="btn" id="copyExamBtn" type="button">کپی لینک آزمون</button></div><div class="resourceurl">https://survey.porsline.ir/s/ZfXw3GH3</div></div>
+<div class="resourcecard"><div class="resourcehead"><div class="resourceicon blue">▤</div><div><h2>فایل آموزش محصول</h2></div></div><div class="resourceactions"><button class="btn blue" id="openTrainingBtn" type="button">باز کردن فایل آموزش</button><button class="btn" id="setTrainingBtn" type="button">ثبت / تغییر لینک آموزش</button></div><div class="resourceurl" id="trainingUrlLabel">هنوز لینکی برای فایل آموزش ثبت نشده است.</div></div>
+</section></div>
+<script>
+const INITIAL=[{"name":"مریم بیگی","code":0,"place":"ستاد تهران","examMode":"حضوری","unit":"فروش","role":"سرپرست","date":"1405/07/10","score20":19,"brand":"پنبه‌ریز","sessionId":""},{"name":"ایمان آریایی کبیر","code":0,"place":"ستاد تهران","examMode":"حضوری","unit":"فروش","role":"سرپرست","date":"1405/07/05","score20":17,"brand":"پنبه‌ریز","sessionId":""},{"name":"lahya","code":0,"place":"کرمان","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/07/09","score20":18,"brand":"پنبه‌ریز","sessionId":""},{"name":"ساناز فخاری","code":0,"place":"کرمان","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/07/09","score20":17,"brand":"پنبه‌ریز","sessionId":""},{"name":"مرضیه مهدیزاده","code":0,"place":"کرمان","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/07/09","score20":17,"brand":"پنبه‌ریز","sessionId":""},{"name":"مطهره موسی پور","code":0,"place":"کرمان","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/07/09","score20":17,"brand":"پنبه‌ریز","sessionId":""},{"name":"علی حاج ابراهیمی","code":0,"place":"کرمان","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/07/09","score20":17,"brand":"پنبه‌ریز","sessionId":""},{"name":"فاطمه آبادی","code":0,"place":"کرمان","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/07/09","score20":17,"brand":"پنبه‌ریز","sessionId":""},{"name":"فرهاد فرحبخش","code":0,"place":"کرمان","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/07/09","score20":17,"brand":"پنبه‌ریز","sessionId":""},{"name":"مهدیه سلاجقه","code":0,"place":"کرمان","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/07/09","score20":17,"brand":"پنبه‌ریز","sessionId":""},{"name":"زینب شریفی","code":0,"place":"کرمان","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/07/09","score20":17,"brand":"پنبه‌ریز","sessionId":""},{"name":"ابراهیم دولتی نژاد","code":0,"place":"تهران","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/07/13","score20":10,"brand":"پنبه‌ریز","sessionId":""},{"name":"سپهر حسین پور","code":0,"place":"تهران","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/07/14","score20":15,"brand":"پنبه‌ریز","sessionId":""},{"name":"محمدرضا پورعمو دیزگاهی","code":0,"place":"تهران","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/07/13","score20":6,"brand":"پنبه‌ریز","sessionId":""},{"name":"مهدی صادقی","code":0,"place":"تهران","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/07/12","score20":15,"brand":"پنبه‌ریز","sessionId":""},{"name":"احمد زارع","code":0,"place":"تهران","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/07/13","score20":12,"brand":"پنبه‌ریز","sessionId":""},{"name":"محمدرضا صادقی مرام","code":0,"place":"تهران","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/07/13","score20":19,"brand":"پنبه‌ریز","sessionId":""},{"name":"وحید حسین آبادی فراهانی","code":0,"place":"تهران","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/07/13","score20":9,"brand":"پنبه‌ریز","sessionId":""},{"name":"سید بهروز حسینی فرد","code":0,"place":"تهران","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/07/12","score20":14,"brand":"پنبه‌ریز","sessionId":""},{"name":"امیررضا جیگاره","code":0,"place":"تهران","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/07/13","score20":20,"brand":"پنبه‌ریز","sessionId":""},{"name":"علیرضا وکیلی","code":0,"place":"تهران","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/07/13","score20":18,"brand":"پنبه‌ریز","sessionId":""},{"name":"حسین مشروبی","code":0,"place":"تهران","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/07/13","score20":10,"brand":"پنبه‌ریز","sessionId":""},{"name":"محسن سرومند","code":0,"place":"تهران","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/07/13","score20":17,"brand":"پنبه‌ریز","sessionId":""},{"name":"حسین محمدپور","code":0,"place":"تهران","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/07/13","score20":18,"brand":"پنبه‌ریز","sessionId":""},{"name":"تهمینه جعفری","code":0,"place":"تهران","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/07/13","score20":19,"brand":"پنبه‌ریز","sessionId":""},{"name":"حمیده قایدی","code":0,"place":"تهران","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/07/13","score20":12,"brand":"پنبه‌ریز","sessionId":""},{"name":"مصطفی مرادی","code":0,"place":"تهران","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/07/13","score20":10,"brand":"پنبه‌ریز","sessionId":""},{"name":"سید مهرداد آقایاحسینی","code":0,"place":"ستاد تهران","examMode":"حضوری","unit":"فروش","role":"ویزیتور","date":"1405/07/13","score20":13,"brand":"پنبه‌ریز","sessionId":""},{"name":"سایناعلی زاده","code":0,"place":"تهران","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/07/13","score20":18,"brand":"پنبه‌ریز","sessionId":""},{"name":"مریم سلگی","code":0,"place":"تهران","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/07/13","score20":19,"brand":"پنبه‌ریز","sessionId":""},{"name":"رضا قزی","code":0,"place":"تهران","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/07/13","score20":12,"brand":"پنبه‌ریز","sessionId":""},{"name":"مجتبی افشار","code":0,"place":"تهران","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/07/13","score20":16,"brand":"پنبه‌ریز","sessionId":""},{"name":"سید محمد بیات","code":0,"place":"تهران","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/07/13","score20":15,"brand":"پنبه‌ریز","sessionId":""},{"name":"محمود علایی پور","code":0,"place":"تهران","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/07/12","score20":17,"brand":"پنبه‌ریز","sessionId":""},{"name":"مریم سادات مصطفوی","code":0,"place":"تهران","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/07/13","score20":17,"brand":"پنبه‌ریز","sessionId":""},{"name":"حسن کریمی پور","code":0,"place":"تهران","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/07/13","score20":7,"brand":"پنبه‌ریز","sessionId":""},{"name":"موژان نوری","code":0,"place":"تهران","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/07/13","score20":17,"brand":"پنبه‌ریز","sessionId":""},{"name":"محمد سرلک چیوا","code":0,"place":"تهران","examMode":"آنلاین","unit":"فروش","role":"مدیر","date":"1405/07/13","score20":18,"brand":"پنبه‌ریز","sessionId":""},{"name":"حمیدرضا مختاری","code":0,"place":"تهران","examMode":"آنلاین","unit":"فروش","role":"مدیر","date":"1405/07/13","score20":18,"brand":"پنبه‌ریز","sessionId":""},{"name":"اصغر کریم پور","code":0,"place":"تهران","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/07/12","score20":15,"brand":"پنبه‌ریز","sessionId":""},{"name":"حسن رحیمی","code":0,"place":"تهران","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/07/12","score20":20,"brand":"پنبه‌ریز","sessionId":""},{"name":"رامین فرضی ویند","code":0,"place":"تهران","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/07/13","score20":18,"brand":"پنبه‌ریز","sessionId":""},{"name":"هادی عباسقلی زاده مهربانی","code":0,"place":"تهران","examMode":"آنلاین","unit":"فروش","role":"کارشناس","date":"1405/07/13","score20":16,"brand":"پنبه‌ریز","sessionId":""},{"name":"مهدی آبرویی سیاهمزگی","code":0,"place":"تهران","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/07/13","score20":13,"brand":"پنبه‌ریز","sessionId":""},{"name":"سعید مهرورز","code":0,"place":"تهران","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/07/13","score20":17,"brand":"پنبه‌ریز","sessionId":""},{"name":"محمد حسین خاکیه","code":0,"place":"تهران","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/07/13","score20":16,"brand":"پنبه‌ریز","sessionId":""},{"name":"محمد اسماعیل هدایتی","code":0,"place":"تهران","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/07/13","score20":15,"brand":"پنبه‌ریز","sessionId":""},{"name":"مرتضی شهرستانی بخشایش","code":0,"place":"تهران","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/07/13","score20":16,"brand":"پنبه‌ریز","sessionId":""},{"name":"زهرا اسکندری","code":0,"place":"تهران","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/07/12","score20":17,"brand":"پنبه‌ریز","sessionId":""},{"name":"سجادنورمحمدی","code":0,"place":"تهران","examMode":"آنلاین","unit":"فروش","role":"سرپرست","date":"1405/07/13","score20":18,"brand":"پنبه‌ریز","sessionId":""},{"name":"عبدالمجید جوزی","code":0,"place":"تهران","examMode":"آنلاین","unit":"فروش","role":"سرپرست","date":"1405/07/12","score20":18,"brand":"پنبه‌ریز","sessionId":""},{"name":"مسعود چراغلو","code":0,"place":"تهران","examMode":"آنلاین","unit":"فروش","role":"سرپرست","date":"1405/07/12","score20":18,"brand":"پنبه‌ریز","sessionId":""},{"name":"عباس خیری پور","code":0,"place":"تهران","examMode":"آنلاین","unit":"فروش","role":"سرپرست","date":"1405/07/12","score20":19,"brand":"پنبه‌ریز","sessionId":""},{"name":"محمد طیار","code":0,"place":"تهران","examMode":"آنلاین","unit":"فروش","role":"سرپرست","date":"1405/07/12","score20":18,"brand":"پنبه‌ریز","sessionId":""},{"name":"آرش مولایی","code":0,"place":"تهران","examMode":"آنلاین","unit":"فروش","role":"سرپرست","date":"1405/07/13","score20":18,"brand":"پنبه‌ریز","sessionId":""},{"name":"یعقوب ظهیری","code":0,"place":"تهران","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/07/13","score20":12,"brand":"پنبه‌ریز","sessionId":""},{"name":"علی عبدالله پور","code":0,"place":"تهران","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/07/13","score20":12,"brand":"پنبه‌ریز","sessionId":""},{"name":"بهنام رشیدی","code":0,"place":"تهران","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/07/13","score20":12,"brand":"پنبه‌ریز","sessionId":""},{"name":"احمد توکلی یرکی","code":0,"place":"تهران","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/07/13","score20":16,"brand":"پنبه‌ریز","sessionId":""},{"name":"جهانگیر عباسی","code":0,"place":"تهران","examMode":"آنلاین","unit":"فروش","role":"سرپرست","date":"1405/07/13","score20":16,"brand":"پنبه‌ریز","sessionId":""},{"name":"امیر دانشفر","code":0,"place":"تهران","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/07/12","score20":16,"brand":"پنبه‌ریز","sessionId":""},{"name":"میثم حسن اوغلی","code":0,"place":"تهران","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/07/13","score20":18,"brand":"پنبه‌ریز","sessionId":""},{"name":"میثم شاهمحمدی","code":0,"place":"تهران","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/07/12","score20":16,"brand":"پنبه‌ریز","sessionId":""},{"name":"سعید محمدی","code":0,"place":"تهران","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/07/12","score20":17,"brand":"پنبه‌ریز","sessionId":""},{"name":"حسین کاظمی","code":0,"place":"تهران","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/07/12","score20":16,"brand":"پنبه‌ریز","sessionId":""},{"name":"وحید ایمانی","code":0,"place":"تهران","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/07/12","score20":18,"brand":"پنبه‌ریز","sessionId":""},{"name":"علی اکبرتوکلی","code":0,"place":"تهران","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/07/12","score20":16,"brand":"پنبه‌ریز","sessionId":""},{"name":"یاسر نصری","code":0,"place":"تهران","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/07/12","score20":16,"brand":"پنبه‌ریز","sessionId":""},{"name":"سیده زهرا میرموسوی بارکوسرائی","code":0,"place":"تهران","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/07/12","score20":15,"brand":"پنبه‌ریز","sessionId":""},{"name":"روح الله ویژه نیار","code":0,"place":"تهران","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/07/12","score20":16,"brand":"پنبه‌ریز","sessionId":""},{"name":"مسعود خورسندی","code":0,"place":"تهران","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/07/12","score20":16,"brand":"پنبه‌ریز","sessionId":""},{"name":"محمد رضا رحیمی","code":0,"place":"تهران","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/07/12","score20":16,"brand":"پنبه‌ریز","sessionId":""},{"name":"فهیمه علیزاده مقدم","code":0,"place":"تهران","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/07/12","score20":16,"brand":"پنبه‌ریز","sessionId":""},{"name":"حمیدرضا خرم تاش","code":0,"place":"تهران","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/07/12","score20":16,"brand":"پنبه‌ریز","sessionId":""},{"name":"رضا جلمبادانی","code":0,"place":"تهران","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/07/12","score20":14,"brand":"پنبه‌ریز","sessionId":""},{"name":"الهام محولاتی","code":0,"place":"ستاد تهران","examMode":"حضوری","unit":"فروش","role":"کارشناس","date":"1405/07/12","score20":16,"brand":"پنبه‌ریز","sessionId":""},{"name":"فتانه پورایمانی","code":0,"place":"ستاد تهران","examMode":"حضوری","unit":"فروش","role":"ویزیتور","date":"1405/07/12","score20":19,"brand":"پنبه‌ریز","sessionId":""},{"name":"موعود وره مهر","code":0,"place":"ستاد تهران","examMode":"حضوری","unit":"فروش","role":"ویزیتور","date":"1405/07/13","score20":16,"brand":"پنبه‌ریز","sessionId":""},{"name":"سارا روئیده","code":0,"place":"ستاد تهران","examMode":"حضوری","unit":"فروش","role":"کارشناس","date":"1405/07/13","score20":14,"brand":"پنبه‌ریز","sessionId":""},{"name":"عباس عمورضایی","code":0,"place":"ستاد تهران","examMode":"حضوری","unit":"فروش","role":"ویزیتور","date":"1405/07/13","score20":12,"brand":"پنبه‌ریز","sessionId":""},{"name":"نیلوفرعسگری","code":0,"place":"ستاد تهران","examMode":"حضوری","unit":"فروش","role":"کارشناس","date":"1405/07/12","score20":9,"brand":"پنبه‌ریز","sessionId":""},{"name":"رضا نوروزی","code":0,"place":"سمنان","examMode":"حضوری","unit":"فروش","role":"ویزیتور","date":"1405/07/18","score20":16,"brand":"پنبه‌ریز","sessionId":""},{"name":"محمدرضا ایزدپور","code":0,"place":"سمنان","examMode":"حضوری","unit":"فروش","role":"ویزیتور","date":"1405/07/18","score20":15,"brand":"پنبه‌ریز","sessionId":""},{"name":"حمیدرضا سعدالدین","code":0,"place":"سمنان","examMode":"حضوری","unit":"فروش","role":"ویزیتور","date":"1405/07/17","score20":16,"brand":"پنبه‌ریز","sessionId":""},{"name":"سینا مهرابی","code":0,"place":"سمنان","examMode":"حضوری","unit":"فروش","role":"ویزیتور","date":"1405/07/16","score20":17,"brand":"پنبه‌ریز","sessionId":""},{"name":"آقای احسان اصغری","code":0,"place":"سمنان","examMode":"حضوری","unit":"فروش","role":"ویزیتور","date":"1405/07/15","score20":14,"brand":"پنبه‌ریز","sessionId":""},{"name":"علی فروتن","code":0,"place":"سمنان","examMode":"حضوری","unit":"فروش","role":"مدیر","date":"1405/07/15","score20":8,"brand":"پنبه‌ریز","sessionId":""},{"name":"مرتضی مطلبی","code":0,"place":"سمنان","examMode":"حضوری","unit":"فروش","role":"ویزیتور","date":"1405/07/18","score20":10,"brand":"پنبه‌ریز","sessionId":""},{"name":"حامد دارابی","code":0,"place":"ستاد تهران","examMode":"حضوری","unit":"فروش","role":"سرپرست","date":"1405/07/18","score20":15,"brand":"پنبه‌ریز","sessionId":""},{"name":"سارا روئیده","code":0,"place":"ستاد تهران","examMode":"حضوری","unit":"فروش","role":"کارشناس","date":"1405/07/19","score20":16,"brand":"پنبه‌ریز","sessionId":""},{"name":"عباس عمورضایی","code":0,"place":"ستاد تهران","examMode":"حضوری","unit":"فروش","role":"ویزیتور","date":"1405/07/13","score20":17,"brand":"پنبه‌ریز","sessionId":""},{"name":"محمد حسین سهیلیان","code":0,"place":"همدان","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/07/19","score20":14,"brand":"پنبه‌ریز","sessionId":""},{"name":"مجتبی فریدونی","code":0,"place":"لرستان","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/07/19","score20":12,"brand":"پنبه‌ریز","sessionId":""},{"name":"مسعود معصومی کیا","code":0,"place":"همدان","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/07/19","score20":11,"brand":"پنبه‌ریز","sessionId":""},{"name":"عطیه مظفری","code":0,"place":"همدان","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/07/19","score20":16,"brand":"پنبه‌ریز","sessionId":""},{"name":"اکبر کتابی بهفروز","code":0,"place":"همدان","examMode":"آنلاین","unit":"فروش","role":"سرپرست","date":"1405/07/19","score20":13,"brand":"پنبه‌ریز","sessionId":""},{"name":"ارام صادقی","code":0,"place":"کرمانشاه","examMode":"آنلاین","unit":"فروش","role":"مدیر","date":"1405/07/19","score20":17,"brand":"پنبه‌ریز","sessionId":""},{"name":"آزاده گلستانی","code":0,"place":"کرمانشاه","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/07/19","score20":14,"brand":"پنبه‌ریز","sessionId":""},{"name":"مسلم مومنه","code":0,"place":"کرمانشاه","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/07/17","score20":12,"brand":"پنبه‌ریز","sessionId":""},{"name":"موعود دریابار","code":0,"place":"کرمانشاه","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/07/18","score20":13,"brand":"پنبه‌ریز","sessionId":""},{"name":"رضا احمدوند","code":0,"place":"لرستان","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/07/17","score20":16,"brand":"پنبه‌ریز","sessionId":""},{"name":"میثم برهمندی","code":0,"place":"لرستان","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/07/17","score20":18,"brand":"پنبه‌ریز","sessionId":""},{"name":"سینا پیرداده بیرانوند","code":0,"place":"لرستان","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/07/17","score20":15,"brand":"پنبه‌ریز","sessionId":""},{"name":"یزدان عباسی","code":0,"place":"کرمانشاه","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/07/15","score20":18,"brand":"پنبه‌ریز","sessionId":""},{"name":"ایمان سرلک چیوا","code":0,"place":"تهران","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/07/15","score20":16,"brand":"پنبه‌ریز","sessionId":""},{"name":"آرش میرزابهرام","code":0,"place":"تهران","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/07/15","score20":13,"brand":"پنبه‌ریز","sessionId":""},{"name":"سید علی ضیایی","code":0,"place":"ستاد تهران","examMode":"آنلاین","unit":"فروش","role":"کارشناس","date":"1405/07/20","score20":20,"brand":"پنبه‌ریز","sessionId":""},{"name":"صدف عدلخواه","code":0,"place":"کرمانشاه","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/07/20","score20":16,"brand":"پنبه‌ریز","sessionId":""},{"name":"علی رضا اروجلو","code":0,"place":"ستاد تهران","examMode":"حضوری","unit":"مارکتینگ","role":"سرپرست","date":"1405/07/20","score20":13,"brand":"پنبه‌ریز","sessionId":""},{"name":"سید مهرداد آقایاحسینی","code":0,"place":"ستاد تهران","examMode":"حضوری","unit":"فروش","role":"ویزیتور","date":"1405/07/20","score20":18,"brand":"پنبه‌ریز","sessionId":""},{"name":"نیلوفرعسگری","code":0,"place":"ستاد تهران","examMode":"حضوری","unit":"فروش","role":"کارشناس","date":"1405/07/22","score20":17,"brand":"پنبه‌ریز","sessionId":""},{"name":"رامین جانجان","code":0,"place":"گیلان","examMode":"آنلاین","unit":"فروش","role":"سرپرست","date":"1405/07/23","score20":18,"brand":"پنبه‌ریز","sessionId":""},{"name":"حسین مهدی زاده","code":0,"place":"گیلان","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/07/23","score20":16,"brand":"پنبه‌ریز","sessionId":""},{"name":"آیدین ارونقی","code":0,"place":"گیلان","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/07/23","score20":18,"brand":"پنبه‌ریز","sessionId":""},{"name":"یاشار کریمی","code":0,"place":"گیلان","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/07/23","score20":18,"brand":"پنبه‌ریز","sessionId":""},{"name":"میثم جلالی کلنگستانی","code":0,"place":"گیلان","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/07/23","score20":18,"brand":"پنبه‌ریز","sessionId":""},{"name":"مجتبی سمیع زاده","code":0,"place":"گیلان","examMode":"آنلاین","unit":"فروش","role":"سرپرست","date":"1405/07/23","score20":17,"brand":"پنبه‌ریز","sessionId":""},{"name":"کامبیز رمصانی انارستانی","code":0,"place":"گیلان","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/07/23","score20":18,"brand":"پنبه‌ریز","sessionId":""},{"name":"سمیرا خالدی","code":0,"place":"گیلان","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/07/23","score20":18,"brand":"پنبه‌ریز","sessionId":""},{"name":"حجت پیرایمن آبادی","code":0,"place":"گیلان","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/07/23","score20":19,"brand":"پنبه‌ریز","sessionId":""},{"name":"سجاد درویشی","code":0,"place":"گیلان","examMode":"آنلاین","unit":"فروش","role":"سرپرست","date":"1405/07/23","score20":18,"brand":"پنبه‌ریز","sessionId":""},{"name":"مهیار عبادتی رودبارکی","code":0,"place":"گیلان","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/07/23","score20":18,"brand":"پنبه‌ریز","sessionId":""},{"name":"حميد بابائي زاده سراوانی","code":0,"place":"گیلان","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/07/23","score20":17,"brand":"پنبه‌ریز","sessionId":""},{"name":"فرهنگ فرهنگی","code":0,"place":"ستاد تهران","examMode":"حضوری","unit":"فروش","role":"مدیر","date":"1405/07/25","score20":19,"brand":"پنبه‌ریز","sessionId":""},{"name":"علی رضا اروجلو","code":0,"place":"ستاد تهران","examMode":"حضوری","unit":"مارکتینگ","role":"سرپرست","date":"1405/07/26","score20":19,"brand":"پنبه‌ریز","sessionId":""},{"name":"الدوز محمدی","code":"","place":"ستاد تهران","examMode":"حضوری","unit":"مارکتینگ","role":"سرپرست","date":"1405/07/26","score20":19,"brand":"پنبه‌ریز","sessionId":""},{"name":"حسین سعیدی","code":"","place":"خوزستان","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/08/05","score20":15,"brand":"پنبه‌ریز","sessionId":""},{"name":"حسین قلندری","code":"","place":"خوزستان","examMode":"آنلاین","unit":"فروش","role":"سرپرست","date":"1405/08/05","score20":15,"brand":"پنبه‌ریز","sessionId":""},{"name":"امیرعباس قنواتی نسب","code":"","place":"خوزستان","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/08/04","score20":15,"brand":"پنبه‌ریز","sessionId":""},{"name":"رضا محمودی برام","code":"","place":"خوزستان","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/08/04","score20":19,"brand":"پنبه‌ریز","sessionId":""},{"name":"رضا لرکی","code":"","place":"خوزستان","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/08/04","score20":11,"brand":"پنبه‌ریز","sessionId":""},{"name":"مصطفی ساده زاده","code":"","place":"خوزستان","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/08/03","score20":16,"brand":"پنبه‌ریز","sessionId":""},{"name":"محمدحسین شجری پور","code":"","place":"خوزستان","examMode":"آنلاین","unit":"فروش","role":"سرپرست","date":"1405/08/03","score20":15,"brand":"پنبه‌ریز","sessionId":""},{"name":"شعبانعلی احمدی","code":"","place":"خوزستان","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/08/03","score20":14,"brand":"پنبه‌ریز","sessionId":""},{"name":"آرمان ویسی شیخ رباط","code":"","place":"خوزستان","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/08/03","score20":11,"brand":"پنبه‌ریز","sessionId":""},{"name":"اسماعیل سلیمانی راد","code":"","place":"خوزستان","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/08/03","score20":12,"brand":"پنبه‌ریز","sessionId":""},{"name":"محمود پارسامنش","code":"","place":"خوزستان","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/08/03","score20":11,"brand":"پنبه‌ریز","sessionId":""},{"name":"نوید لدنی","code":"","place":"خوزستان","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/08/03","score20":14,"brand":"پنبه‌ریز","sessionId":""},{"name":"داود ویسی شیخ رباط","code":"","place":"خوزستان","examMode":"آنلاین","unit":"فروش","role":"کارشناس","date":"1405/08/03","score20":17,"brand":"پنبه‌ریز","sessionId":""},{"name":"أحمد صبوریان","code":"","place":"خوزستان","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/08/03","score20":16,"brand":"پنبه‌ریز","sessionId":""},{"name":"مرتضی نکویان","code":"","place":"خوزستان","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/08/03","score20":13,"brand":"پنبه‌ریز","sessionId":""},{"name":"رضا حنان","code":"","place":"ستاد تهران","examMode":"حضوری","unit":"فروش","role":"مدیر","date":"1405/08/05","score20":13,"brand":"پنبه‌ریز","sessionId":""},{"name":"مهشید کریمی","code":0,"place":"هرمزگان","examMode":"آنلاین","unit":"فروش","role":"کارشناس","date":"1405/08/12","score20":19,"brand":"پنبه‌ریز","sessionId":""},{"name":"فاطمه امیرافضلی","code":0,"place":"هرمزگان","examMode":"آنلاین","unit":"فروش","role":"سرپرست","date":"1405/08/12","score20":17,"brand":"پنبه‌ریز","sessionId":""},{"name":"مهلا عامری","code":0,"place":"هرمزگان","examMode":"آنلاین","unit":"فروش","role":"کارشناس","date":"1405/08/11","score20":18,"brand":"پنبه‌ریز","sessionId":""},{"name":"فاطیما معلمی","code":0,"place":"هرمزگان","examMode":"آنلاین","unit":"فروش","role":"کارشناس","date":"1405/08/12","score20":18,"brand":"پنبه‌ریز","sessionId":""},{"name":"سارا پاکدامن","code":0,"place":"هرمزگان","examMode":"آنلاین","unit":"فروش","role":"کارشناس","date":"1405/08/11","score20":18,"brand":"پنبه‌ریز","sessionId":""},{"name":"الهه حیدرزاده","code":0,"place":"هرمزگان","examMode":"آنلاین","unit":"فروش","role":"کارشناس","date":"1405/08/12","score20":19,"brand":"پنبه‌ریز","sessionId":""},{"name":"آرش میرزابهرام","code":"","place":"تهران","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/08/13","score20":17,"brand":"پنبه‌ریز","sessionId":""},{"name":"مهدی صادقی","code":"","place":"تهران","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/08/12","score20":19,"brand":"پنبه‌ریز","sessionId":""},{"name":"سید بهروز حسینی فرد","code":"","place":"تهران","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/08/12","score20":16,"brand":"پنبه‌ریز","sessionId":""},{"name":"سید محمد بیات","code":"","place":"تهران","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/08/12","score20":17,"brand":"پنبه‌ریز","sessionId":""},{"name":"ابراهیم دولتی نژاد","code":"","place":"تهران","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/08/12","score20":14,"brand":"پنبه‌ریز","sessionId":""},{"name":"احمد زارع","code":"","place":"تهران","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/08/12","score20":14,"brand":"پنبه‌ریز","sessionId":""},{"name":"حسین مشروبی","code":"","place":"تهران","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/08/12","score20":19,"brand":"پنبه‌ریز","sessionId":""},{"name":"وحید حسین آبادی فراهانی","code":"","place":"تهران","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/08/12","score20":13,"brand":"پنبه‌ریز","sessionId":""},{"name":"اصغر کریم پور","code":"","place":"تهران","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/08/12","score20":14,"brand":"پنبه‌ریز","sessionId":""},{"name":"حسن کریمی پور","code":"","place":"تهران","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/08/12","score20":16,"brand":"پنبه‌ریز","sessionId":""},{"name":"حمید سمیعی","code":"","place":"تهران","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/08/12","score20":12,"brand":"پنبه‌ریز","sessionId":""},{"name":"حمیده قایدی","code":"","place":"تهران","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/08/12","score20":16,"brand":"پنبه‌ریز","sessionId":""},{"name":"سپهر حسین پور","code":"","place":"تهران","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/08/12","score20":15,"brand":"پنبه‌ریز","sessionId":""},{"name":"مصطفی مرادی","code":"","place":"تهران","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/08/12","score20":15,"brand":"پنبه‌ریز","sessionId":""},{"name":"علی عبدالله پور","code":"","place":"تهران","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/08/12","score20":17,"brand":"پنبه‌ریز","sessionId":""},{"name":"سیده زهرا میرموسوی بارکوسرائی","code":"","place":"تهران","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/08/11","score20":15,"brand":"پنبه‌ریز","sessionId":""},{"name":"بهنام رشیدی","code":"","place":"تهران","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/08/11","score20":14,"brand":"پنبه‌ریز","sessionId":""},{"name":"یعقوب ظهیری","code":"","place":"تهران","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/08/11","score20":18,"brand":"پنبه‌ریز","sessionId":""},{"name":"محمد اسماعیل هدایتی","code":"","place":"تهران","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/08/11","score20":18,"brand":"پنبه‌ریز","sessionId":""},{"name":"موعود دریابار","code":"","place":"کرمانشاه","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/08/12","score20":18,"brand":"پنبه‌ریز","sessionId":""},{"name":"اکبر کتابی بهفروز","code":"","place":"همدان","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/08/12","score20":17,"brand":"پنبه‌ریز","sessionId":""},{"name":"عطیه مظفری","code":"","place":"همدان","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/08/12","score20":17,"brand":"پنبه‌ریز","sessionId":""},{"name":"آزاده گلستانی","code":"","place":"کرمانشاه","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/08/12","score20":19,"brand":"پنبه‌ریز","sessionId":""},{"name":"محمد حسین سهیلیان","code":"","place":"همدان","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/08/12","score20":15,"brand":"پنبه‌ریز","sessionId":""},{"name":"مسعود معصومی کیا","code":"","place":"همدان","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/08/12","score20":16,"brand":"پنبه‌ریز","sessionId":""},{"name":"صدف عدلخواه","code":"","place":"کرمانشاه","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/08/11","score20":15,"brand":"پنبه‌ریز","sessionId":""},{"name":"میثم برهمندی","code":"","place":"لرستان","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/08/12","score20":18,"brand":"پنبه‌ریز","sessionId":""},{"name":"سینا پیرداده بیرانوند","code":"","place":"لرستان","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/08/12","score20":17,"brand":"پنبه‌ریز","sessionId":""},{"name":"رضا احمدوند","code":"","place":"لرستان","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/08/11","score20":16,"brand":"پنبه‌ریز","sessionId":""},{"name":"علی کشوری","code":"","place":"لرستان","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/08/11","score20":14,"brand":"پنبه‌ریز","sessionId":""},{"name":"محمد معصومی","code":"","place":"لرستان","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/08/11","score20":17,"brand":"پنبه‌ریز","sessionId":""},{"name":"مسلم مومنه","code":0,"place":"کرمانشاه","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/08/16","score20":14,"brand":"پنبه‌ریز","sessionId":""},{"name":"مهدی آبرویی سیاهمزگی ","code":"","place":"تهران","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/08/17","score20":14,"brand":"پنبه‌ریز","sessionId":""},{"name":"حمید صفری کوچه","code":"","place":"آذربایجان شرقی","examMode":"آنلاین","unit":"فروش","role":"سرپرست","date":"1405/08/17","score20":17,"brand":"پنبه‌ریز","sessionId":""},{"name":"حمید محمدی","code":"","place":"آذربایجان شرقی","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/08/17","score20":18,"brand":"پنبه‌ریز","sessionId":""},{"name":"فاطمه جدیدی","code":"","place":"آذربایجان شرقی","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/08/17","score20":13,"brand":"پنبه‌ریز","sessionId":""},{"name":"فرشاد غلام الذاکرین","code":"","place":"آذربایجان شرقی","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/08/17","score20":13,"brand":"پنبه‌ریز","sessionId":""},{"name":"سالار حسین پور ","code":"","place":"آذربایجان شرقی","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/08/17","score20":17,"brand":"پنبه‌ریز","sessionId":""},{"name":"سلمان صفری","code":"","place":"آذربایجان شرقی","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/08/17","score20":17,"brand":"پنبه‌ریز","sessionId":""},{"name":"بهرام رستمی دخت","code":"","place":"آذربایجان شرقی","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/08/17","score20":16,"brand":"پنبه‌ریز","sessionId":""},{"name":"رضا شکیب پور","code":"","place":"آذربایجان شرقی","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/08/17","score20":17,"brand":"پنبه‌ریز","sessionId":""},{"name":"مهدی حبیب زاده","code":"","place":"آذربایجان شرقی","examMode":"آنلاین","unit":"فروش","role":"مدیر","date":"1405/08/17","score20":13,"brand":"پنبه‌ریز","sessionId":""},{"name":"علیرضا داوری","code":"","place":"آذربایجان شرقی","examMode":"آنلاین","unit":"فروش","role":"سرپرست","date":"1405/08/17","score20":16,"brand":"پنبه‌ریز","sessionId":""},{"name":"حسین میکاییلی فرهمند","code":"","place":"آذربایجان شرقی","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/08/17","score20":15,"brand":"پنبه‌ریز","sessionId":""},{"name":"پدرام زهرائی","code":"","place":"آذربایجان شرقی","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/08/17","score20":15,"brand":"پنبه‌ریز","sessionId":""},{"name":"محمد ملائی","code":"","place":"آذربایجان شرقی","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/08/17","score20":10,"brand":"پنبه‌ریز","sessionId":""},{"name":"رامین بهمن یار","code":"","place":"آذربایجان شرقی","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/08/17","score20":14,"brand":"پنبه‌ریز","sessionId":""},{"name":"شیوا داودی","code":"","place":"ستاد تهران","examMode":"حضوری","unit":"برندینگ","role":"مدیر","date":"1405/08/18","score20":14,"brand":"پنبه‌ریز","sessionId":""},{"name":"ساره ذوقی","code":"","place":"ستاد تهران","examMode":"حضوری","unit":"برندینگ","role":"کارشناس","date":"1405/08/23","score20":16,"brand":"پنبه‌ریز","sessionId":""},{"name":"امید دردایی ایرانق","code":"","place":"البرز","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/08/23","score20":16,"brand":"پنبه‌ریز","sessionId":""},{"name":"علی ابراهیمی خراط","code":"","place":"البرز","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/08/23","score20":15,"brand":"پنبه‌ریز","sessionId":""},{"name":"مهسا شاعری","code":"","place":"البرز","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/08/23","score20":13,"brand":"پنبه‌ریز","sessionId":""},{"name":"میلاد محمدی نژاد","code":"","place":"البرز","examMode":"آنلاین","unit":"فروش","role":"سرپرست","date":"1405/08/23","score20":14,"brand":"پنبه‌ریز","sessionId":""},{"name":"محمد ابراهیمی","code":"","place":"البرز","examMode":"آنلاین","unit":"فروش","role":"سرپرست","date":"1405/08/23","score20":15,"brand":"پنبه‌ریز","sessionId":""},{"name":"رویاجلالی","code":"","place":"البرز","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/08/23","score20":15,"brand":"پنبه‌ریز","sessionId":""},{"name":"حامد تقی دودانگه","code":"","place":"البرز","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/08/23","score20":15,"brand":"پنبه‌ریز","sessionId":""},{"name":"زهرا پیرایی","code":"","place":"البرز","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/08/23","score20":16,"brand":"پنبه‌ریز","sessionId":""},{"name":"محسن نوروزی پور ","code":"","place":"البرز","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/08/23","score20":16,"brand":"پنبه‌ریز","sessionId":""},{"name":"امید مردانه زکریا","code":"","place":"البرز","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/08/23","score20":15,"brand":"پنبه‌ریز","sessionId":""},{"name":"سید حسین حسینی ","code":"","place":"البرز","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/08/23","score20":16,"brand":"پنبه‌ریز","sessionId":""},{"name":"مهدی ظهرابی","code":"","place":"البرز","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/08/23","score20":16,"brand":"پنبه‌ریز","sessionId":""},{"name":"معصومه آذری وایقان","code":"","place":"البرز","examMode":"آنلاین","unit":"فروش","role":"ویزیتور","date":"1405/08/23","score20":16,"brand":"پنبه‌ریز","sessionId":""}];
+let allAttempts=INITIAL.map((x,i)=>({...x,_i:i}));let passLine=80,retrainLine=60;const $=id=>document.getElementById(id);const norm=s=>String(s??'').replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/\u200c/g,' ').replace(/\s+/g,' ').trim().toLowerCase();
+const normalizeDigits=s=>String(s??'').replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+const parseNumeric=s=>{if(s===null||s===undefined||String(s).trim()==='')return NaN;let v=normalizeDigits(s).replace(/[٬،]/g,'').replace(/\s/g,'').replace(/٫/g,'.').replace(/,/g,'.');return /^-?\d+(\.\d+)?$/.test(v)?Number(v):NaN;};
+function statusFor(score){if(!Number.isFinite(+score))return 'بدون آزمون';if(+score>=passLine)return 'قبول';if(+score>=retrainLine)return 'نیاز به بازآموزی';return 'مردود'}
+function parseDate(s){const z=String(s||'').replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));let m=z.match(/(\d{4})[\/\-.](\d{1,2})[\/\-.](\d{1,2})/);return m?Number(m[1])*10000+Number(m[2])*100+Number(m[3]):0}
+function keyName(a){const c=String(a.code??'').trim();const brand=String(a.brand||'پنبه‌ریز').trim().replace(/ +/g,' ');return c&&Number(c)!==0?'ID|'+c+'|'+brand:'NAME|'+norm(a.name)+'|'+brand}
+const cleanField=s=>String(s??'').replace(/\u00a0/g,' ').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,'').replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/\s+/g,' ').trim();
+function cleanData(data){const rows=data.filter(a=>cleanField(a.name)&&Number.isFinite(parseNumeric(a.score20))).map((a,i)=>({...a,name:cleanField(a.name),brand:cleanField(a.brand||'پنبه‌ریز')||'پنبه‌ریز',unit:cleanField(a.unit||a.department||''),sessionId:cleanField(a.sessionId),place:cleanField(a.place),role:cleanField(a.role),examMode:cleanField(a.examMode),code:cleanField(a.code),score20:parseNumeric(a.score20),score100:parseNumeric(a.score20)*5,_i:i}));const counts=new Map(),previous=new Map();for(const a of rows){const key=keyName(a);a.attempt=(counts.get(key)||0)+1;counts.set(key,a.attempt);a.change=previous.has(key)?a.score20-previous.get(key):'';previous.set(key,a.score20);a.status=statusFor(a.score100)}return rows}
+function latestPeople(data){const groups=personGroups(data);return [...groups.values()].map(list=>{const first=list[0],last=list[list.length-1];const firstPassed=first.score100>=passLine,lastPassed=last.score100>=passLine;const finalStatus=firstPassed?'قبول در آزمون اول':list.length===1?'در انتظار آزمون مجدد':lastPassed?'قبول‌شده در آزمون مجدد':'هنوز قبول نشده پس از آزمون مجدد';return {...last,firstScore:first.score20,firstDate:first.date,firstStatus:statusFor(first.score100),attempts:list.length,latestStatus:statusFor(last.score100),finalStatus,isPassed:firstPassed||(list.length>1&&lastPassed),status:finalStatus}})}
+function recoveryPeople(data){return latestPeople(data).filter(a=>a.finalStatus==='قبول‌شده در آزمون مجدد').map(a=>({name:a.name,brand:a.brand,previousStatus:a.firstStatus,previousScore:a.firstScore*5,previousDate:a.firstDate,passDate:a.date,passScore:a.score100,attempts:a.attempts,place:a.place}))}
+function pill(s){const c=(s==='قبول'||s==='قبول در آزمون اول'||s==='قبول‌شده در آزمون مجدد')?'pass':(s==='مردود'||s==='هنوز قبول نشده پس از آزمون مجدد')?'fail':(s==='نیاز به بازآموزی'||s==='در انتظار آزمون مجدد')?'retrain':'neutral';return `<span class="pill ${c}">${esc(s)}</span>`}function fmt(n,d=1){return Number.isFinite(n)?n.toLocaleString('fa-IR',{maximumFractionDigits:d,minimumFractionDigits:0}):'—'}
+function brandGroup(brand){
+  const normalized = String(brand ?? '')
+    .normalize('NFKC')
+    .replace(/[يى]/g,'ی').replace(/ك/g,'ک')
+    .replace(/[ـ\u200b-\u200f\u202a-\u202e\ufeff]/g,'')
+    .replace(/[\s\u00a0\u200c\u200d\-\u2010-\u2015_]/g,'')
+    .toLowerCase();
+
+  // نام برند ممکن است در شیت همراه با توضیح، پسوند یا پیشوند ثبت شده باشد.
+  // بنابراین علاوه بر تطبیق کامل، وجود نام استاندارد برند در مقدار را نیز بررسی می‌کنیم.
+  if (normalized.includes('پنبهریز') || normalized.includes('panberes') || normalized.includes('panberiz')) return 'panberes';
+  if (normalized.includes('کیدفول') || normalized.includes('kidful')) return 'kidful';
+  return 'other';
+}
+function getFiltered(){const b=$('brandFilter').value,u=$('unitFilter').value,p=$('placeFilter').value,m=$('trainingModeFilter').value,r=$('roleFilter').value,s=$('statusFilter').value;const mode=v=>{const z=norm(v);return ['آنلاین','آن لاين','online','online training','مجازی'].includes(z)?'آنلاین':['حضوری','in-person','in person'].includes(z)?'حضوری':z};const latest=latestPeople(allAttempts).filter(a=>(!b||brandGroup(a.brand)===brandGroup(b))&&(!u||(u==='سایر واحدها'?(!!a.unit&&!['فروش','مارکتینگ','برندینگ'].includes(a.unit)):a.unit===u))&&(!p||a.place===p)&&(!m||mode(a.examMode)===mode(m))&&(!r||a.role===r)&&(!s||a.finalStatus===s));const selected=new Set(latest.map(keyName));return {latest,at:allAttempts.filter(a=>selected.has(keyName(a)))}}
+function setOptions(id,values,first){let el=$(id),old=el.value;el.innerHTML=`<option value="">${first}</option>`+[...new Set(values.filter(Boolean))].sort((a,b)=>a.localeCompare(b,'fa')).map(v=>`<option>${esc(v)}</option>`).join('');if([...el.options].some(o=>o.value===old))el.value=old}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){updateFilterSummary();const {at,latest}=getFiltered();const avg=latest.length?latest.reduce((s,a)=>s+a.score20,0)/latest.length:0;const firstPass=latest.filter(a=>a.finalStatus==='قبول در آزمون اول').length,passedAgain=latest.filter(a=>a.finalStatus==='قبول‌شده در آزمون مجدد').length,pending=latest.filter(a=>a.finalStatus==='در انتظار آزمون مجدد').length,failedAgain=latest.filter(a=>a.finalStatus==='هنوز قبول نشده پس از آزمون مجدد').length;const pass=firstPass+passedAgain,followup=pending+failedAgain,initialFollowup=latest.length-firstPass;const passRate=latest.length?pass/latest.length*100:0;
+$('kpis').innerHTML=[['افراد یکتا',latest.length,'به تفکیک فرد و برند','#3F83B7'],['نوبت‌های آزمون',at.length,'تمام سوابق افراد انتخاب‌شده','#3F83B7'],['قبول در آزمون اول',firstPass,'مطابق نتیجه نهایی اکسل','#124175'],['نیازمند پیگیری پس از آزمون اول',initialFollowup,'مردود و نیاز به بازآموزی در آزمون اول','#AFC2D3'],['قبول در آزمون مجدد',passedAgain,'ملاک: آخرین آزمون ثبت‌شده','#124175'],['هنوز نیازمند پیگیری',followup,`${pending} نفر منتظر آزمون · ${failedAgain} نفر بدون قبولی مجدد`,'#AFC2D3']].map(x=>`<div class="kpi" style="--accent:${x[3]}"><div class="label">${x[0]}</div><div class="value">${fmt(x[1],0)}</div><div class="sub">${x[2]}</div></div>`).join('');renderTrainingAnalytics();
+const stats=[['قبول در آزمون اول',firstPass,'#124175'],['قبول‌شده در آزمون مجدد',passedAgain,'#3F83B7'],['در انتظار آزمون مجدد',pending,'#AFC2D3'],['هنوز قبول نشده پس از آزمون مجدد',failedAgain,'#65798C']];$('statusChart').innerHTML=stats.map(x=>`<div><div class="statushead"><span>${x[0]}</span><strong>${fmt(x[1],0)} نفر · ${fmt(latest.length?x[1]/latest.length*100:0)}٪</strong></div><div class="stack"><div class="seg" style="width:${latest.length?x[1]/latest.length*100:0}%;background:${x[2]}"></div></div></div>`).join('');
+let places={};latest.forEach(a=>{let k=String(a.place||'نامشخص').trim()||'نامشخص';(places[k]??=[]).push(a.score20)});let pv=Object.entries(places).map(([name,vals])=>({name,avg:vals.reduce((a,b)=>a+b,0)/vals.length,n:vals.length})).sort((a,b)=>b.avg-a.avg||a.name.localeCompare(b.name,'fa'));$('placeChart').innerHTML=pv.length?pv.map(a=>`<div class="barrow"><span class="bar-label" title="${esc(a.name)}">${esc(a.name)}</span><div class="track" title="${esc(a.name)} · میانگین ${fmt(a.avg)} از ۲۰ · ${fmt(a.n,0)} نفر"><div class="fill" style="width:${Math.max(0,Math.min(20,a.avg))/20*100}%;background:linear-gradient(90deg,#124175,#3f83b7)"></div></div><strong>${fmt(a.avg)}</strong><span class="bar-count">${fmt(a.n,0)} نفر</span></div>`).join(''):'<div class="empty">داده‌ای وجود ندارد</div>';
+let weakest=pv.length?pv[pv.length-1]:null;let repeat=latest.filter(a=>a.attempts>1).length;$('insights').innerHTML=[['قبولی نهایی',`${fmt(pass,0)} نفر · ${fmt(passRate)}٪`,'قبول در آزمون اول یا آخرین آزمون مجدد'],['میانگین آخرین نمره',`${fmt(avg)} از ۲۰`,'صرفاً میانگین نمره؛ مستقل از قبولی آزمون اول'],['کمترین میانگین محل',weakest?weakest.name:'—',weakest?`${fmt(weakest.avg)} از ۲۰`:'داده کافی نیست']].map(a=>`<div class="insight"><div class="t">${a[0]}</div><div class="v">${esc(a[1])}</div><div class="t">${a[2]}</div></div>`).join('');
+const priority={'هنوز قبول نشده پس از آزمون مجدد':0,'در انتظار آزمون مجدد':1,'قبول‌شده در آزمون مجدد':2,'قبول در آزمون اول':3};let sorted=[...latest].sort((a,b)=>(priority[a.finalStatus]??4)-(priority[b.finalStatus]??4)||a.score100-b.score100);$('peopleBody').innerHTML=sorted.map(a=>`<tr><td>${esc(a.name)}<small class="small" style="display:block">${esc(a.brand)}</small></td><td>${esc(a.unit||'ثبت نشده')}</td><td>${esc(a.place)}</td><td>${esc(a.role)}</td><td>${esc(a.date)}</td><td>${fmt(a.score20)}</td><td>${fmt(a.attempts,0)}</td><td>${pill(a.finalStatus)}</td><td>${a.change===''?'—':fmt(a.change)}</td></tr>`).join('')||'<tr><td colspan="9" class="empty">فردی با این فیلترها پیدا نشد</td></tr>';$('tableCount').textContent=`${fmt(sorted.length,0)} فرد و برند`;let att=[...at].reverse();$('attemptBody').innerHTML=att.map(a=>`<tr><td>${esc(a.name)}</td><td>${esc(a.date)}</td><td>${fmt(a.score20)}</td><td>${pill(statusFor(a.score100))}</td><td>${fmt(a.attempt,0)}</td><td>${esc(a.examMode||'—')}</td><td>${esc(a.place)}</td><td>${esc(a.role)}</td></tr>`).join('')||'<tr><td colspan="8" class="empty">نوبت آزمونی یافت نشد.</td></tr>';$('attemptCount').textContent=`${fmt(att.length,0)} نوبت آزمون`;
+const recovered=recoveryPeople(at);$('recoveryKpis').innerHTML=[['قبول‌شده در آزمون مجدد',recovered.length,'ناموفق در آزمون اول و قبول در آخرین آزمون','#3F83B7'],['نیازمند پیگیری پس از آزمون اول',initialFollowup,'کل افراد قبول‌نشده در اولین آزمون','#7A8FA3'],['هنوز نیازمند پیگیری',followup,'منتظر آزمون یا قبول‌نشده در آزمون مجدد','#AFC2D3']].map(x=>`<div class="kpi" style="--accent:${x[3]}"><div class="label">${x[0]}</div><div class="value">${fmt(x[1],0)}</div><div class="sub">${x[2]}</div></div>`).join('');$('recoveryBody').innerHTML=recovered.map(a=>`<tr><td>${esc(a.name)}</td><td>${pill(a.previousStatus)}</td><td>${fmt(a.previousScore/5)}</td><td>${esc(a.passDate||'—')}</td><td>${fmt(a.passScore/5)}</td><td>${fmt(a.attempts,0)}</td><td>${esc(a.place)}</td></tr>`).join('')||'<tr><td colspan="7" class="empty">قبولی در آزمون مجدد ثبت نشده است.</td></tr>';$('recoveryCount').textContent=`${fmt(recovered.length,0)} نفر`;
+}
+
+function compareExam(a,b){return a._i-b._i}
+function personGroups(data){const groups=new Map();for(const a of data){const k=keyName(a);if(!k)continue;if(!groups.has(k))groups.set(k,[]);groups.get(k).push(a)}for(const list of groups.values())list.sort(compareExam);return groups}
+function renderDonut(visualId,legendId,items,total,centerLabel='فرد یکتا'){const colors=items.map(x=>x.color);let offset=0;const r=70,circ=2*Math.PI*r;const paths=items.map((item,i)=>{const len=total?item.value/total*circ:0;const el=item.value>0?`<circle class="donut-slice" data-group="${esc(item.key)}" cx="110" cy="110" r="${r}" fill="none" stroke="${colors[i]}" stroke-width="32" stroke-dasharray="${len} ${circ-len}" stroke-dashoffset="${-offset}" transform="rotate(-90 110 110)"><title>${esc(item.label)}: ${item.value} نفر</title></circle>`:'';offset+=len;return el}).join('');$(visualId).innerHTML=`<svg class="donut-svg" viewBox="0 0 220 220" role="img" aria-label="نمودار دوناتی"><circle cx="110" cy="110" r="70" fill="none" stroke="#E9ECEF" stroke-width="32"/>${paths}<text x="110" y="105" text-anchor="middle" font-size="25" font-weight="700" fill="#124175">${fmt(total,0)}</text><text x="110" y="128" text-anchor="middle" font-size="11" fill="#65798C">${esc(centerLabel)}</text></svg>`;const isRetraining=legendId==='retrainingDonutLegend';$(legendId).classList.toggle('retraining-legend',isRetraining);$(legendId).innerHTML=items.map(x=>{const pct=total?x.value/total*100:0;return isRetraining?`<button type="button" data-group="${esc(x.key)}"><span class="legend-label"><i class="legend-swatch" style="background:${x.color}"></i>${esc(x.label)}</span><strong class="retraining-metric">${fmt(pct,1)}٪</strong><span class="retraining-count">${fmt(x.value,0)} نفر از ${fmt(total,0)} نفر</span><span class="retraining-track"><i class="retraining-fill" style="width:${Math.max(0,Math.min(100,pct))}%;background:${x.color}"></i></span></button>`:`<button type="button" data-group="${esc(x.key)}"><span class="legend-label"><i class="legend-swatch" style="background:${x.color}"></i>${esc(x.label)}</span><strong>${fmt(x.value,0)} · ${fmt(pct)}٪</strong></button>`}).join('')||'<div class="empty">داده‌ای وجود ندارد</div>'}
+let currentDrillRows=[];
+function openDrilldown(key,source){const item=source.find(x=>x.key===key);if(!item)return;const rows=item.rows||[];currentDrillRows=rows;$('drilldownTitle').textContent=`${item.label} · ${fmt(rows.length,0)} نفر`;$('drilldownBody').innerHTML=rows.map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.unit||'ثبت نشده')}</td><td>${esc(x.place||'ثبت نشده')}</td><td>${fmt(x.firstScore)}</td><td>${esc(x.trainingDate||'—')}</td><td>${x.retestScore===null?'—':fmt(x.retestScore)}</td><td>${esc(x.state||item.label)}</td></tr>`).join('')||'<tr><td colspan="7" class="empty">فردی در این گروه وجود ندارد.</td></tr>';$('drilldownPanel').hidden=false;$('drilldownPanel').scrollIntoView({behavior:'smooth',block:'start'})}
+function renderTrainingAnalytics(){const brand=$('brandFilter').value;const groups=personGroups(brand?allAttempts.filter(a=>brandGroup(a.brand)===brandGroup(brand)):allAttempts);const {latest}=getFiltered();const selected=new Set(latest.map(a=>keyName(a)));const firstPeople=[];for(const [key,list] of groups){if(selected.has(key)&&list.length)firstPeople.push({key,name:list[0].name,firstScore:list[0].score20,unit:(latest.find(a=>keyName(a)===key)||list[0]).unit||'',place:(latest.find(a=>keyName(a)===key)||list[0]).place||'',state:statusFor(list[0].score100),trainingDate:'',retestScore:null})}
+ const firstDefs=[{key:'first-pass',label:'قبول',color:'#124175'},{key:'first-retrain',label:'نیاز به بازآموزی',color:'#AFC2D3'},{key:'first-fail',label:'مردود',color:'#65798C'}];const firstItems=firstDefs.map(d=>({...d,value:firstPeople.filter(x=>x.state===d.label).length,rows:firstPeople.filter(x=>x.state===d.label)}));renderDonut('firstDonutVisual','firstDonutLegend',firstItems,firstPeople.length);
+ const candidates=latest.filter(a=>a.finalStatus!=='قبول در آزمون اول');const stateItems=[{key:'passed-after-training',label:'قبول‌شده در آزمون مجدد',color:'#124175',match:'قبول‌شده در آزمون مجدد'},{key:'still-under-16',label:'هنوز قبول نشده پس از آزمون مجدد',color:'#65798C',match:'هنوز قبول نشده پس از آزمون مجدد'},{key:'awaiting-retest',label:'در انتظار آزمون مجدد',color:'#AFC2D3',match:'در انتظار آزمون مجدد'}].map(d=>{const rows=candidates.filter(a=>a.finalStatus===d.match).map(a=>({key:keyName(a),name:a.name,unit:a.unit,place:a.place,firstScore:a.firstScore,firstDate:a.firstDate,trainingDate:'',retestScore:a.attempts>1?a.score20:null,retestDate:a.attempts>1?a.date:'',state:a.finalStatus,attempts:a.attempts}));return {...d,rows,value:rows.length}});$('retestCountNote').textContent='مجموع این سه گروه برابر کل افراد قبول‌نشده در آزمون اول است؛ نتیجه آزمون مجدد بر اساس آخرین نوبت ثبت‌شده محاسبه می‌شود.';renderDonut('retrainingDonutVisual','retrainingDonutLegend',stateItems,candidates.length,'نیازمند پیگیری');
+ $('firstDonut').dataset.items=JSON.stringify(firstItems.map(x=>({key:x.key,label:x.label,rows:x.rows})));
+ $('retrainingDonut').dataset.items=JSON.stringify(stateItems.map(x=>({key:x.key,label:x.label,rows:x.rows})));
+}
+$('firstDonut').addEventListener('click',e=>{const hit=e.target.closest('[data-group]');if(!hit)return;const items=JSON.parse($('firstDonut').dataset.items||'[]');openDrilldown(hit.dataset.group,items)});
+$('retrainingDonut').addEventListener('click',e=>{const hit=e.target.closest('[data-group]');if(!hit)return;const items=JSON.parse($('retrainingDonut').dataset.items||'[]');openDrilldown(hit.dataset.group,items)});
+$('closeDrilldown').addEventListener('click',()=>{$('drilldownPanel').hidden=true});
+function refreshOptions(){setOptions('placeFilter',allAttempts.map(a=>a.place),'همه محل‌ها');setOptions('roleFilter',allAttempts.map(a=>a.role),'همه سمت‌ها')}
+['brandFilter','unitFilter','placeFilter','trainingModeFilter','roleFilter','statusFilter'].forEach(id=>$(id).addEventListener('change',render));
+$('exportBtn').onclick=()=>{const {latest}=getFiltered();const cols=['کلید یکتای فرد و برند','نام و نام خانوادگی','محل فعالیت','سمت','تاریخ آزمون اول','نمره آزمون اول','وضعیت آزمون اول','تعداد دفعات شرکت در آزمون','تاریخ آخرین آزمون','آخرین نمره','آخرین وضعیت','نتیجه نهایی پیگیری','نام برند','واحد'];const data=[cols,...latest.map(a=>[keyName(a),a.name,a.place,a.role,a.firstDate,a.firstScore,a.firstStatus,a.attempts,a.date,a.score20,a.latestStatus,a.finalStatus,a.brand,a.unit])];const csv='\ufeff'+data.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');downloadText('خلاصه_پیگیری_مطابق_اکسل.csv',csv,'text/csv;charset=utf-8')};
+function findCol(headers,keys){const hs=headers.map(norm);for(const key of keys){const i=hs.indexOf(norm(key));if(i>=0)return i}for(const key of keys){const i=hs.findIndex(h=>h.includes(norm(key)));if(i>=0)return i}return -1}
+function parseRows(rows){
+ const headerIndex=rows.findIndex(row=>row.some(c=>norm(c).includes('نام و نام خانوادگی'))&&row.some(c=>norm(c).includes('نمره')));
+ if(headerIndex<0)throw Error('ردیف عنوان ستون‌ها پیدا نشد.');
+ const headers=rows[headerIndex].map(x=>String(x??''));
+ const ix={name:findCol(headers,['نام و نام خانوادگی']),brand:findCol(headers,['نام برند','برند']),unit:findCol(headers,['واحد سازمانی','واحد']),sessionId:findCol(headers,['شناسه جلسه','کد جلسه']),place:findCol(headers,['محل فعالیت','نام استان','استان','شعبه']),role:findCol(headers,['سمت']),date:findCol(headers,['تاریخ آزمون']),score20:findCol(headers,['نمره کلی آزمون از ۲۰','نمره از ۲۰','نمره']),score100:findCol(headers,['نمره از ۱۰۰']),status:findCol(headers,['وضعیت']),attempt:findCol(headers,['شماره آزمون فرد','شماره تلاش']),code:findCol(headers,['کد پرسنلی']),change:findCol(headers,['تغییر نسبت به آزمون قبل']),examMode:findCol(headers,['نحوه برگزاری آموزش','نحوه برگزاری آزمون','نحوه برگزاری'])};
+ if(ix.name<0||ix.score20<0)throw Error('ستون نام و نمره از فایل قابل تشخیص نیست.');
+ const parsed=rows.slice(headerIndex+1).map((row,i)=>{
+  const raw20=row[ix.score20]; const n=parseNumeric(raw20);
+  const raw100=ix.score100>=0?row[ix.score100]:''; const parsed100=parseNumeric(raw100);
+  return {name:ix.name>=0?row[ix.name]:'',brand:ix.brand>=0?(cleanField(row[ix.brand])||'پنبه‌ریز'):'پنبه‌ریز',unit:ix.unit>=0?row[ix.unit]:'',sessionId:ix.sessionId>=0?row[ix.sessionId]:'',place:ix.place>=0?row[ix.place]:'',role:ix.role>=0?row[ix.role]:'',date:ix.date>=0?row[ix.date]:'',score20:n,score100:Number.isFinite(parsed100)?parsed100:(Number.isFinite(n)?n*5:NaN),status:ix.status>=0?row[ix.status]:'',attempt:ix.attempt>=0?parseNumeric(row[ix.attempt])||0:0,code:ix.code>=0?row[ix.code]:'',change:ix.change>=0?row[ix.change]:'',examMode:ix.examMode>=0?row[ix.examMode]:'',_sourceIndex:i};
+ }).filter(a=>cleanField(a.name)&&Number.isFinite(a.score20));
+  return cleanData(parsed);
+}
+// اتصال به شیت منتشرشده «بانک نتایج»؛ برای CSV از پارسر سازگار با کوتیشن استفاده می‌شود.
+const GOOGLE_SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQuENg3NHI8hr4qJHPzSHn459pG0MZrSCPpskLDfrKtZzFYKaqvDlHE5R4vSazpjoiWaY6KkbDgWh_6/pub?output=csv';
+function parseCSVText(text){
+ const rows=[]; let row=[],field='',quoted=false;
+ text=String(text||'').replace(/^\uFEFF/,'');
+ for(let i=0;i<text.length;i++){
+  const c=text[i],n=text[i+1];
+  if(quoted){if(c==='"'&&n==='"'){field+='"';i++}else if(c==='"'){quoted=false}else field+=c}
+  else if(c==='"')quoted=true;
+  else if(c===','){row.push(field);field=''}
+  else if(c==='\n'){row.push(field.replace(/\r$/,''));rows.push(row);row=[];field=''}
+  else field+=c;
+ }
+ if(field.length||row.length){row.push(field.replace(/\r$/,''));rows.push(row)}
+ return rows.filter(r=>r.some(v=>String(v).trim()!==''));
+}
+const SHEETS_STORAGE_KEY='panberes_dashboard_google_only_v5';
+let lastSuccessfulSync=null;
+function showLastSync(){const d=lastSuccessfulSync?new Date(lastSuccessfulSync):null;$('lastSync').textContent=d&&!isNaN(d.getTime())?'آخرین به‌روزرسانی موفق: '+d.toLocaleString('fa-IR',{timeZone:'Asia/Tehran',dateStyle:'short',timeStyle:'short'})+' · وقت تهران':'آخرین به‌روزرسانی موفق: —';}
+function showConnection(state,text){$('connectionStatus').dataset.state=state;$('connectionStatus').textContent=text;}
+function updateFilterSummary(){const ids=['brandFilter','unitFilter','placeFilter','trainingModeFilter','roleFilter','statusFilter'];const selected=ids.map(id=>$(id).value).filter(Boolean);$('filterSummary').textContent=selected.length?`${fmt(selected.length,0)} فیلتر فعال · اعداد و درصدها مربوط به انتخاب‌های فعلی است`:'بدون فیلتر · نمایش همه اطلاعات';$('clearFiltersBtn').disabled=!selected.length;}
+$('clearFiltersBtn').onclick=()=>{for(const id of ['brandFilter','unitFilter','placeFilter','trainingModeFilter','roleFilter','statusFilter'])$(id).value='';render();};
+async function refreshFromSheets(){
+ const btn=$('sheetsRefreshBtn');if(btn.disabled)return;btn.disabled=true;btn.textContent='در حال دریافت اطلاعات…';showConnection('loading','در حال به‌روزرسانی اطلاعات');
+ let timer;
+ try{
+  const controller=new AbortController();timer=setTimeout(()=>controller.abort(),15000);
+  const response=await fetch(GOOGLE_SHEET_CSV_URL,{cache:'no-store',signal:controller.signal});
+  if(!response.ok)throw Error('HTTP '+response.status);
+  const parsed=cleanData(parseRows(parseCSVText(await response.text())));
+  if(!parsed.length)throw Error('داده معتبر دریافت نشد');
+  allAttempts=parsed;lastSuccessfulSync=new Date().toISOString();
+  $('sourceTag').textContent='وضعیت اطلاعات: به‌روز';
+  try{localStorage.setItem(SHEETS_STORAGE_KEY,JSON.stringify({source:'google-sheets',rows:allAttempts.map(({_i,...a})=>a),savedAt:lastSuccessfulSync}));}catch(e){}
+  showConnection('success','اطلاعات با موفقیت به‌روزرسانی شد');showLastSync();
+  $('loadMsg').textContent=`${fmt(allAttempts.length,0)} نوبت آزمون برای ${fmt(latestPeople(allAttempts).length,0)} فرد و برند دریافت شد.`;
+  refreshOptions();render();
+ }catch(err){
+  showConnection('error','دریافت جدید انجام نشد');
+  $('sourceTag').textContent=lastSuccessfulSync?'وضعیت اطلاعات: نمایش آخرین نسخه ذخیره‌شده':'وضعیت اطلاعات: نمایش نسخه پشتیبان';
+  $('loadMsg').textContent=lastSuccessfulSync?'به‌روزرسانی انجام نشد؛ آخرین اطلاعات دریافت‌شده نمایش داده می‌شود. برای تلاش دوباره دکمه به‌روزرسانی را بزنید.':'به‌روزرسانی انجام نشد؛ نسخه پشتیبان نمایش داده می‌شود و ممکن است آخرین اطلاعات نباشد. برای تلاش دوباره دکمه به‌روزرسانی را بزنید.';
+  showLastSync();
+ }finally{if(timer)clearTimeout(timer);btn.disabled=false;btn.textContent='به‌روزرسانی';}
+}
+$('sheetsRefreshBtn').onclick=refreshFromSheets;
+allAttempts=cleanData(INITIAL);
+try{const saved=JSON.parse(localStorage.getItem(SHEETS_STORAGE_KEY)||'null');if(saved?.source==='google-sheets'&&Array.isArray(saved.rows)&&saved.rows.length&&saved.savedAt&&!isNaN(Date.parse(saved.savedAt))){const rows=cleanData(saved.rows);if(rows.length){allAttempts=rows;lastSuccessfulSync=saved.savedAt;$('sourceTag').textContent='وضعیت اطلاعات: آخرین نسخه ذخیره‌شده';}}}catch(e){}
+showLastSync();refreshOptions();render();refreshFromSheets();
+
+// ساخت فایل مستقل شعبه: فقط رکوردهای همان محل داخل فایل خروجی قرار می‌گیرند.
+function downloadText(filename, text, type='text/html;charset=utf-8'){
+ const blob=new Blob([text],{type}); const url=URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url; a.download=filename; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+// منابع آموزش و آزمون
+const EXAM_URL='https://survey.porsline.ir/s/ZfXw3GH3';
+const TRAINING_URL='https://drive.google.com/file/d/16hjTZ-S6vu3fh8xOi_q8n_6f9YdNos7N/view?usp=sharing';
+function currentTrainingUrl(){return TRAINING_URL}
+function refreshTrainingLink(){
+ const label=$('trainingUrlLabel');
+ label.textContent='فایل آموزش محصول در Google Drive · برای مشاهده، دکمه باز کردن فایل آموزش را انتخاب کنید.';
+ $('openTrainingBtn').disabled=false;
+ $('openTrainingBtn').style.opacity='1';
+}
+$('setTrainingBtn').textContent='بازآوری لینک آموزش';
+$('setTrainingBtn').addEventListener('click',refreshTrainingLink);
+$('openTrainingBtn').addEventListener('click',()=>{
+ const u=currentTrainingUrl();
+ if(u)window.open(u,'_blank','noopener,noreferrer');
+});
+$('copyExamBtn').addEventListener('click',async()=>{
+ try{await navigator.clipboard.writeText(EXAM_URL);alert('لینک آزمون کپی شد.')}
+ catch(e){prompt('لینک آزمون را کپی کنید:',EXAM_URL)}
+});
+refreshTrainingLink();
+</script>
+
+</body></html>
+
 
 <html dir="rtl" lang="fa"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>داشبورد مدیریتی آموزش محصول</title>
 <style>
